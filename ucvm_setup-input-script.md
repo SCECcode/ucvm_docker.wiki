@@ -1,0 +1,14 @@
+<pre>
+/ucvm/bin
+yes
+yes
+yes
+yes
+yes
+yes
+no
+no
+no
+no
+yes
+<pre>
