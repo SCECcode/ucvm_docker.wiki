@@ -1,1 +1,1 @@
-Welcome to the ucvm_docker wiki!
+Goal: Distribute UCVM using Docker
