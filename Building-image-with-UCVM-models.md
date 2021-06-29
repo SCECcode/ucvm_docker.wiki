@@ -1,4 +1,4 @@
-Given the right Dockerfile, docker build -t ucvm:xxxxxx
+The material below was printed after I started the docker daemon on my computer, then issued a docker command.
 
 <pre>
 (base) maechlin@Philip-James-MacBook mydocker % docker build --rm -t ucvm:06291139 .
