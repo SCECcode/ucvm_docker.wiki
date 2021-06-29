@@ -19,5 +19,5 @@ Docker is offered by many scientific computing groups and looks to become an alt
 On my laptop, I setup a work area /Users/maechlin/mydocker
 I start to populate this with Dockerfile, README.md, and the source code from git repo that I want to build in the ucvm image.
 
-# Base Docker Image:
+## Base Docker Image:
 We'd like our docker image to be as close to our ucvm development environment as possible. To help future users minimize costs, we based our image on amazon's linux, then we added selected software packages including gcc, python3, automake and others.
