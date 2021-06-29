@@ -1,0 +1,1 @@
+On the Mac Docker client, there is a dashboard.
