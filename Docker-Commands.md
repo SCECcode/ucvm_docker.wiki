@@ -1,15 +1,17 @@
 ## Basic Docker Commands for this project
+Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
 [[miniucvm/README.md]]
-
 [[../testucvm/README.md]]
 
-## Inspect ENV set in image 
+## Inspect ENV set in image
+<pre>
 # first, get the images on your system and their ids
 $ docker images
 # use one of those ids to take a closer look
 $ docker inspect image-id
 
 # look out for the "Env" entries
+</pre>
 
 ## Basic Docker Commands
 
