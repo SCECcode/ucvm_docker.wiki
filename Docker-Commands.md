@@ -3,6 +3,14 @@
 
 [[../testucvm/README.md]]
 
+## Inspect ENV set in image 
+# first, get the images on your system and their ids
+$ docker images
+# use one of those ids to take a closer look
+$ docker inspect image-id
+
+# look out for the "Env" entries
+
 ## Basic Docker Commands
 
 <pre>
