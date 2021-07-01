@@ -1,22 +1,52 @@
+This Dockerfile initial conditions are:
+The ucvm git repo target branch has been git cloned into the current directory, called ucvm.
+The ucvm_plotting git repo main branch has been git cloned into current directory, called ucvm_plotting
+We used commands to get only files for a single branch.
+Then, the Dockerfile gives instructions to:
+Start with a vanilla amazonlinux image.
+Set UCVM paths..
+
 (base) maechlin@Philip-James-MacBook mydocker % cat Dockerfile
 <pre>
 # Create UCVM model docker image
 FROM amazonlinux
-RUN yum -y install autoconf automake autotools-dev libtool
-RUN yum -y install make git
-RUN yum -y install gcc
-RUN yum -y install gcc-c++
-RUN yum -y install gcc-gfortran
-RUN yum -y install python3
-WORKDIR /ucvm
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
+#
+# Setup path for installation of ucvm into /app/bin
+#
+ENV UCVM_SRC_PATH=/app/src UCVM_INSTALL_PATH=/app/bin LD_LIBRARY_PATH=/app/bin/lib/euclid3/lib:/app/bin/lib/proj-5/lib:/app/bin/model/cvms/lib:/app/bin/model/cvms5/lib:/app/bin/model/cvmh1511/lib
+ENV PYTHONPATH=/app/bin/utilities/pycvm
+ENV PATH="/app/bin/bin:${PATH}"
+#
+RUN yum install -y make autoconf automake autotools-dev libtool gzip bzip2 gcc gcc-gfortran gcc-c++ which python2
+#
+WORKDIR /app
 COPY ucvm/ ./src
-WORKDIR /ucvm/src/largefiles
-COPY get_largefile_inputs.txt ./get_largefile_inputs.txt
-RUN ./get_large_files.py < ./get_largefile_inputs.txt
+# Install largefiles
+WORKDIR /app/src/largefiles
 RUN ./stage_large_files.py
-WORKDIR /ucvm/src
+WORKDIR /app/src
 COPY setup_inputs.txt ./setup_inputs.txt
-RUN ./ucvm_setup.py < ./setup_inputs.txt
-WORKDIR /ucvm
-CMD /bin/bash -c 'source /ucvm/bin/conf/ucvm_env.sh'
+RUN ./ucvm_setup.py < setup_inputs.txt
+#
+# Define file input/output mounted disk
+#
+VOLUME /app/target
+#
+# Setup user with test input files
+#
+WORKDIR /app/bin
+COPY test_latlons.txt ./test_latlons.txt
+#
+#
+# Load the ucvm_plotting library
+#
+#WORKDIR /app/src
+#COPY ucvm_plotting ./plotting
+#WORKDIR /app/src/plotting
+#RUN ./unpack-dist
+#
+# start as command line terminal
+#
+CMD ["/bin/bash"]
 </pre>
