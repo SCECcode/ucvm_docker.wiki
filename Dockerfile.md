@@ -18,7 +18,7 @@ ENV UCVM_SRC_PATH=/app/src UCVM_INSTALL_PATH=/app/bin LD_LIBRARY_PATH=/app/bin/l
 ENV PYTHONPATH=/app/bin/utilities/pycvm
 ENV PATH="/app/bin/bin:${PATH}"
 #
-RUN yum install -y make autoconf automake autotools-dev libtool gzip bzip2 gcc gcc-gfortran gcc-c++ which python2
+RUN yum install -y make autoconf automake autotools-dev libtool gzip bzip2 gcc gcc-gfortran gcc-c++ which python2 pip basemap
 #
 WORKDIR /app
 COPY ucvm/ ./src
@@ -29,13 +29,18 @@ WORKDIR /app/src
 COPY setup_inputs.txt ./setup_inputs.txt
 RUN ./ucvm_setup.py < setup_inputs.txt
 #
+# Remove the src directories to save space
+#
+WORKDIR /app
+RUN rm -rf src
+#
 # Define file input/output mounted disk
 #
 VOLUME /app/target
 #
 # Setup user with test input files
 #
-WORKDIR /app/bin
+WORKDIR /app/target
 COPY test_latlons.txt ./test_latlons.txt
 #
 #
@@ -44,6 +49,8 @@ COPY test_latlons.txt ./test_latlons.txt
 #WORKDIR /app/src
 #COPY ucvm_plotting ./plotting
 #WORKDIR /app/src/plotting
+#RUN pip install matplotlib
+#RUN pip install --user git+https://github.com/matplotlib/basemap.git
 #RUN ./unpack-dist
 #
 # start as command line terminal
