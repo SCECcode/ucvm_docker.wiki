@@ -1,24 +1,26 @@
-This Dockerfile initial conditions are:
+## This Dockerfile initial conditions are:
 The ucvm git repo target branch has been git cloned into the current directory, called ucvm.
 The ucvm_plotting git repo main branch has been git cloned into current directory, called ucvm_plotting.
 We used git clone commands that only retrieves files for a single branch, to save space.
 Also, in the ucvm subdirectory, I ran the ./get_large_files.py script and asked to save the southern California SCEC models including:
 cvms,cvmsh,cvms5,cvmsi,alabore,ivlsu,cvlsu
 
-Then, the Dockerfile gives instructions to:
+## Then, the Dockerfile gives instructions to:
 Start with a vanilla amazonlinux image.
 
-Set UCVM paths in the image:
+## Set UCVM paths in the image:
 Assume that ucvm gets installed into: /app/bin
 So: /app/bin/bin/ucvm_query should be a valid path to ucvm_query in the image.
 
 The expectation is that users will start the model and mount a target directory, and the target directory will be the input and output point for files, to and from the image:
-On the users computer:
+
+* On the users computer:
 /Users/maechlin/mydocker/target
 
-In the image, this directory gets mounted here:
+* In the image, this directory gets mounted here:
 /app/target
 
+## Dockerfile
 (base) maechlin@Philip-James-MacBook mydocker % cat Dockerfile
 <pre>
 # Create UCVM model docker image
