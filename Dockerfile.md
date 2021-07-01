@@ -20,6 +20,9 @@ The expectation is that users will start the model and mount a target directory,
 * In the image, this directory gets mounted here:
 /app/target
 
+## Docker start container command, that mounts the input output directory
+docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target ucvm:Thur1345
+
 ## Dockerfile
 (base) maechlin@Philip-James-MacBook mydocker % cat Dockerfile
 <pre>
