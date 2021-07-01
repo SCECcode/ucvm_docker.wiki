@@ -1,8 +1,26 @@
 ## Basic Docker Commands for this project
 Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
-[[miniucvm/README.md]]
-[[../testucvm/README.md]]
+<pre>
+manipulate the container
 
+docker --help
+docker container
+
+cleanup images
+
+docker rmi $(docker images -f dangling=true -q )
+docker rmi $(docker images -f dangling=true -q ) -f
+
+docker rmi py3ucvm 
+docker rmi mpihuisu/py3ucvm:1.0 -f 
+
+deep cleaning images & volumes
+
+docker rm -f $(docker ps -a -q)
+docker system prune -a -f --volumes
+docker volume rm target
+
+</pre>
 ## Inspect ENV set in image
 <pre>
 # first, get the images on your system and their ids
