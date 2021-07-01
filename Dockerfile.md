@@ -14,7 +14,7 @@ So: /app/bin/bin/ucvm_query should be a valid path to ucvm_query in the image.
 
 The expectation is that users will start the model and mount a target directory, and the target directory will be the input and output point for files, to and from the image:
 On the users computer:
-<The directory where they run Docker>/target
+/Users/maechlin/mydocker/target
 
 In the image, this directory gets mounted here:
 /app/target
