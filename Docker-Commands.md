@@ -28,6 +28,7 @@ The containerized version of ucvm assumes that the user will use a current_direc
 ## Basic Docker Commands for this project
 Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
 
+<pre>
 ## manipulate the container
   docker --help
   docker container
@@ -40,6 +41,7 @@ Look at the README.md in this project under miniucvm, and testucvm for a set of 
   docker rm -f $(docker ps -a -q)
   docker system prune -a -f --volumes
   docker volume rm target
+</pre>
 
 ## Inspect ENV set in image
 <pre>
