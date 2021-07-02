@@ -1,13 +1,13 @@
-## Kill all running containers
+<pre>
+## Kill all running container
+## Delete ALL images
  docker system prune
  docker kill $(docker ps -q)
  docker rm $(docker ps -a -q)
+ docker rmi $(docker images -q)
 
 ## Delete all 'untagged/dangling' (<none>) images
  docker rmi $(docker images -q -f dangling=true)
-
-## Delete ALL images
- docker rmi $(docker images -q)
 
 ## cleanup images
  docker rmi $(docker images -f dangling=true -q )
@@ -35,6 +35,7 @@ The containerized version of ucvm assumes that the user will use a current_direc
 ## manipulate the container
  docker --help
  docker container
+</pre>
 
 ## Inspect ENV set in image
 <pre>
