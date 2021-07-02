@@ -1,3 +1,6 @@
+## Standard Build command - Avoid use of cached
+ docker build --no-cache=true -t ucvm_cvmh:Thur1738 .
+
 ## Standard Invocation of UCVM Image into Docker Container.
 The containerized version of ucvm assumes that the user will use a current_directory/target directory as the directory shared with the container.
   docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_cvmh:Thur1738
