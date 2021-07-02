@@ -5,6 +5,10 @@
 The containerized version of ucvm assumes that the user will use a current_directory/target directory as the directory shared with the container.
   docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_cvmh:Thur1738
 
+## Git clone used to minimize number of files retrieved
+  git clone --depth 1 --branch <tag_name> <repo_url>
+  --depth 1 is optional but if you only need the state at that one revision, you probably want to skip downloading all the history up to that revision.
+
 ## Basic Docker Commands for this project
 Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
 
