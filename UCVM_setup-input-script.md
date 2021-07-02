@@ -38,3 +38,53 @@ no
 yes
 <pre>
 
+Indications are now that the script is dynamic, based on which largefiles were retrieved.
+<pre>
+(base) [maechlin@discovery1 ucvm]$ ./ucvm_setup.py
+
+UCVM 21.7.0 Installation
+Copyright (C) 2021 SCEC. All rights reserved.
+Using local setup.list and system.list ....
+Now check system specific conditions.
+System_data - k:  h2ologin
+System_data - k:  all
+Using local setup.list file
+
+Please answer the following questions to install UCVM.
+
+Note that this install and build process may take up to an hour depending on your
+computer speed.
+Where would you like UCVM to be installed?
+(Default: /home1/maechlin/ucvm-21.7.0)
+Enter path or blank to use the default path: 
+
+Would you like to install CVM-S4?
+Enter yes or no: yes
+
+Would you like to install COACHELLA?
+Enter yes or no: yes
+
+Would you like to install IMPERIAL?
+Enter yes or no: yes
+
+Would you like to install WFCVM?
+Enter yes or no: yes
+
+Would you like to install CVM-S4.26?
+Enter yes or no: yes
+
+Would you like to install CVM-H?
+Enter yes or no: yes
+
+Would you like to install CCA?
+Enter yes or no: yes
+
+Would you like to install ALBACORE?
+Enter yes or no: yes
+
+You have indicated that you would like to install
+CVM-S4, COACHELLA, IMPERIAL, WFCVM, CVM-S4.26, CVM-H, CCA, and ALBACORE
+
+You have indicated that you would like to install
+Euclid3, Proj4, and FFTW
+</pre>
