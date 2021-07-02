@@ -9,6 +9,25 @@ In this case, our goal is to create an image for each supported SCEC models. We 
 This is the current model list for the development branch of UCVM. This now includes WFCVM
 User Input List: UCVM v21.7.0
 <pre>
+Enter path or blank to use the default path: /tmp/ucvm
+1. Would you like to install CVM-S4?
+2. Would you like to install COACHELLA?
+3. Would you like to install IMPERIAL?
+4. Would you like to install CVM-S4.26?
+5. Would you like to install CVM-S4.26.M01?
+6. Would you like to install CVM-H?
+7. Would you like to install CenCalVM?
+8. Would you like to install CCA?
+9. Would you like to install CS173?
+10. Would you like to install CS173H?
+11. Would you like to install ALBACORE?
+12. Would you like to install WFCVM?
+</pre>
+
+
+
+
+<pre>
 Where would you like UCVM to be installed?
 (Default: /home1/maechlin/ucvm-21.7.0)
 Enter path or blank to use the default path: 
