@@ -12,22 +12,14 @@ User Input List: UCVM v21.7.0
 Where would you like UCVM to be installed?
 (Default: /home1/maechlin/ucvm-21.7.0)
 Enter path or blank to use the default path: 
-Would you like to install CVM-S4?
-Enter yes or no: yes
-Would you like to install COACHELLA?
-Enter yes or no: yes
-Would you like to install IMPERIAL?
-Enter yes or no: yes
-Would you like to install WFCVM?
-Enter yes or no: yes
-Would you like to install CVM-S4.26?
-Enter yes or no: yes
-Would you like to install CVM-H?
-Enter yes or no: yes
-Would you like to install CCA?
-Enter yes or no: yes
-Would you like to install ALBACORE?
-Enter yes or no: yes
+1 Would you like to install CVM-S4?
+2 Would you like to install COACHELLA?
+3 Would you like to install IMPERIAL?
+4 Would you like to install WFCVM?
+5 Would you like to install CVM-S4.26?
+6 Would you like to install CVM-H?
+7 Would you like to install CCA?
+8 Would you like to install ALBACORE?
 </pre>
 
 This was the older one: UCVM v19.4
