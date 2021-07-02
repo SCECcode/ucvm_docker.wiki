@@ -1,3 +1,4 @@
+The UCVM software requires a custom installation process. At one stage, the installation script asks the users which models they want to install. This is the list of models, and their input order.
 <pre>
 yes (cvm5)
 no (cca)
