@@ -1,26 +1,23 @@
+## Standard Invocation of UCVM Image into Docker Container.
+The containerized version of ucvm assumes that the user will use a current_directory/target directory as the directory shared with the container.
+  docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_cvmh:Thur1738
+
 ## Basic Docker Commands for this project
 Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
-<pre>
-manipulate the container
 
-docker --help
-docker container
+## manipulate the container
+  docker --help
+  docker container
 
-cleanup images
+## cleanup images
+  docker rmi $(docker images -f dangling=true -q )
+  docker rmi $(docker images -f dangling=true -q ) -f
 
-docker rmi $(docker images -f dangling=true -q )
-docker rmi $(docker images -f dangling=true -q ) -f
+## deep cleaning images & volumes
+  docker rm -f $(docker ps -a -q)
+  docker system prune -a -f --volumes
+  docker volume rm target
 
-docker rmi py3ucvm 
-docker rmi mpihuisu/py3ucvm:1.0 -f 
-
-deep cleaning images & volumes
-
-docker rm -f $(docker ps -a -q)
-docker system prune -a -f --volumes
-docker volume rm target
-
-</pre>
 ## Inspect ENV set in image
 <pre>
 # first, get the images on your system and their ids
