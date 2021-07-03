@@ -22,3 +22,23 @@ Error response from daemon: No such image: ucvm_wfcvm:latest
 </pre>
 
 Once the tag command works:
+<pre>
+(base) maechlin@Philip-James-MacBook mydocker % docker tag ucvm_wfcvm:07021555 sceccode/ucvm_wfcvm:07021555
+(base) maechlin@Philip-James-MacBook mydocker % docker push sceccode/ucvm_wfcvm:07021555
+The push refers to repository [docker.io/sceccode/ucvm_wfcvm]
+583c1b30d5e6: Pushed 
+fe6b8e6adb3b: Pushed 
+520e9aadaa93: Pushed 
+f6f11be00b67: Pushed 
+2eb716fe15b9: Pushed 
+5f70bf18a086: Pushed 
+2941af517aba: Pushed 
+6771d580f674: Pushing [=====>                                             ]  216.3MB/1.994GB
+cd0fd78dc817: Pushed 
+800be8356658: Pushed 
+d491810ff83d: Pushing [>                                                  ]  34.51MB/1.89GB
+e06ff52d85d1: Pushed 
+eccd53e25a50: Pushing [========>                                          ]  92.22MB/542.9MB
+ae76f386c8e7: Mounted from library/amazonlinux 
+
+</pre>
