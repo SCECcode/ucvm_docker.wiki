@@ -11,7 +11,9 @@ Geoscientists interested in crustal seismic velocity information may use SCEC UC
 * Log into dockerhub
 * Start docker server on local computer
 * start docker image of ucvm plus one SCEC CVM.
-
+<pre>
+docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_cvmh:07021555
+</pre>
 Docker will look on your local system, and will look on dockerhub and retrieve it from there when it is not found locally.
 
 ## Contact
