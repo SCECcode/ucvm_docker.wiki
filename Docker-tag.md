@@ -1,5 +1,5 @@
-##
-
+## Commit local docker to dockerhub
+Begin by giving local images tag names:
 <pre>
 (base) maechlin@Philip-James-MacBook mydocker % docker images
 REPOSITORY      TAG        IMAGE ID       CREATED       SIZE
@@ -20,3 +20,5 @@ Error response from daemon: No such image: ucvm_wfcvm:latest
 Error response from daemon: No such image: ucvm_wfcvm:latest
 (base) maechlin@Philip-James-MacBook mydocker % docker tag ucvm_wfcvm:07021555 sceccode/ucvm_wfcvm:07021555
 </pre>
+
+Once the tag command works:
