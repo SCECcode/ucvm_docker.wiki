@@ -27,7 +27,32 @@ I will use this /Users/maechlin/mydocker/target subdirectory as the file exchang
 ## Starting Docker Container:
 docker run --rm -it -mount type=bind,source="$(pwd)"/target,destination=/app/target sceccode/ucvm_ivlsu:0702155
 
+## Shell Indicator Changes:
+When the container starts running on your local computer, you should expect to see a change in the shell that is presented to the users in the terminal used to start the container. This changes in shell is an indication that the container is running for users to run UCVM commands. An example of this is shown below, indicating how the command line changes on my computer, when the container starts to run.
+<pre>
+(base) maechlin@Philip-James-MacBook mydocker % docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target sceccode/ucvm_ivlsu:07021555
+bash-4.2# 
+bash-4.2# pwd
+/app/target
+</pre>
+
+When the container start, the users is located in the /app/target directory. This will map to the local computer /target directory created earlier.
+
 ## Simple tests
+Instructions for a simple test of the container.
+Using the terminal window in which the docker container is running, simple test this way:
+<pre>
+bash-4.2# pwd
+/app/target
+cp /app/basic_query.txt .
+cp /app/test_latlons.txt
+cat basic_query.txt
+ucvm_query -f /app/ucvm/conf/ucvm.conf -m ivlsu < test_latlons.txt > test_results.log
+</pre>
+
+Users need to change the -m [ivlsu,cvclsu,cvms,cvms5,...etc] to the model abbreviation they want to query.
 
 ## User commands
 
+## More Information
+https://github.com/sceccode/ucvm_docker
