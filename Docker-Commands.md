@@ -1,4 +1,3 @@
-<pre>
 ## Basic Docker Commands
 <pre>
 * This lists images and containers that will be removed with the command above
@@ -8,8 +7,7 @@
   docker run -it ucvm:06291139
 </pre>
 
-## Kill all running container
-## Delete ALL images
+## Kill all running container and Delete ALL images
  docker system prune
  docker system prune -a -f --volumes
  docker kill $(docker ps -q)
@@ -45,7 +43,7 @@ The containerized version of ucvm assumes that the user will use a current_direc
 ## manipulate the container
  docker --help
  docker container
-</pre>
+
 
 ## Inspect ENV set in image
 <pre>
