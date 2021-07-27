@@ -1,7 +1,17 @@
 <pre>
+## Basic Docker Commands
+<pre>
+* This lists images and containers that will be removed with the command above
+  docker ps -a
+* This command builds a docker image and tages
+  docker build --rm -t ucvm:06291139 .
+  docker run -it ucvm:06291139
+</pre>
+
 ## Kill all running container
 ## Delete ALL images
  docker system prune
+ docker system prune -a -f --volumes
  docker kill $(docker ps -q)
  docker rm $(docker ps -a -q)
  docker rmi $(docker images -q)
@@ -15,7 +25,7 @@
 
 ## deep cleaning images & volumes
  docker rm -f $(docker ps -a -q)
- docker system prune -a -f --volumes
+
  docker volume rm target
 
 ## Standard Build command - Avoid use of cached
@@ -46,12 +56,3 @@ docker inspect image-id
 # look out for the "Env" entries
 </pre>
 
-## Basic Docker Commands
-
-<pre>
-# This lists images and containers that will be removed with the command above
-docker ps -a
-# This command builds a docker image and tages
-docker build --rm -t ucvm:06291139 .
-docker run -it ucvm:06291139
-</pre>
