@@ -32,6 +32,7 @@ docker inspect image-id
  docker rm $(docker ps -a -q)
  docker rm -f $(docker ps -a -q)
  docker rmi $(docker images -q)
+ docker rmi $(sudo docker images -q)
 </pre>
 
 ## Delete all 'untagged/dangling' (<none>) images
