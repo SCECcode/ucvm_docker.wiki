@@ -3,13 +3,33 @@ SCEC's [UCVM Software](http://github.com/SCECcode/ucvm) is scientific software u
 Compiling the UCVM distribution can be a challenge for researchers. SCEC is evaluating Docker virtualization technology as a way to simplify the use of UCVM. By starting docker on their Linux, Mac, or PC, they can run a pre-built version of UCVM without installing it. We are using this repo to manage our docker prototypes.
 
 ## Main Steps:
-Geoscientists interested in crustal seismic velocity information may use SCEC UCVM software as a standard method for querying the models. Here we prototype Docker-based distributions of UCVM and SCEC seismic velocity models. Scientists interested in querying any of 9 U.S. seismic velocity models.
+Geoscientists interested in crustal seismic velocity information may use SCEC UCVM software as a standard method for querying the models. Here we prototype Docker-based distributions of UCVM and SCEC seismic velocity models. Scientists interested in querying any of 9 U.S. seismic velocity models can retrieve UCVM Docker images including the model data.
 
-* Research wants to use ucvm to query velovity model but doesn't have an admin to build the software on a linux system.
-* They want to install Docker on their computer (Linux,mac,pc)
-* They create an account on dockerhub
-* Log into dockerhub
-* Start docker server on local computer
+# Motivation
+Researcher wants to use UCVM to query velocity model. Users have serveral options for accessing the software:
+
+(1) [SCEC Community Model Viewer (preliminary version)](http://moho.scec.org/UCVM_web/web/viewer.php)
+* No UCVM software installation required.
+(2) Run UCVM Docker Images in a container on thier local computer
+* Users must install a free [Docker](https://docker.com) Docker software client on their computers. Then UCVM runs on the users computer.
+(3) UCVM is used to build large simulation meshes for ground motion simulations. The UCVM has parallel extensions that use MPI to signicantly speed-up the extraction of material properties from California velocity models by using parallel extractions. This advanced usage requires the user to retrieve [UCVM souce code](https://github.com/sceccode/ucvm.git) from Github and compile it on a Linux-type system using GNU compilers.
+
+# Required Capilities
+* Casual UCVM users will probably find the [UCVM Webviewer](http://moho.scec.org/UCVM_web/web/viewer.php) easier to use. Researcher may want to use UCVM Docker images if they want to extract material properties from UCVM models for 100-1M data points. Queries below 100 pts might be easier using the website. Points more then 1M may require native installation of UCVM on a Linux server. 
+
+Using UCVM Docker images to run UCVM requires basic command line computing skills from users. CaAbility to move around (cd, ls, pwd) at a Linux bash shell. UCVM Docker image users also need to run UCVM command line interfaces with appropriate parameters, like [ucvm_query[() and [basin_query]().
+
+# Example Use Case
+The Docker images contain a two part test program. Without full explantion here's how to run in it.
+
+
+# Using UCVM Docker Images - Main Steps
+* Users install the [Docker](https://docker.com) on their computer (Mac,Windows,Linux)
+* Users create an account on dockerhub [Dockerhub](https://hub.docker.com/)
+* Users start the Docker client on their local computer
+* Users open a terminal window on their local computer
+
+# Running UCVM Docker Images
 * start docker image of ucvm plus one SCEC CVM.
 <pre>
 docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_cvmh:07021555
