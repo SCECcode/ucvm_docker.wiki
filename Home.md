@@ -8,11 +8,11 @@ Geoscientists interested in crustal seismic velocity information may use SCEC UC
 # Motivation
 Researcher wants to use UCVM to query velocity model. Users have serveral options for accessing the software:
 
-(1) [SCEC Community Model Viewer (preliminary version)](http://moho.scec.org/UCVM_web/web/viewer.php)
+1. [SCEC Community Model Viewer (preliminary version)](http://moho.scec.org/UCVM_web/web/viewer.php)
 * No UCVM software installation required.
-(2) Run UCVM Docker Images in a container on thier local computer
+2. Run UCVM Docker Images in a container on thier local computer
 * Users must install a free [Docker](https://docker.com) Docker software client on their computers. Then UCVM runs on the users computer.
-(3) UCVM is used to build large simulation meshes for ground motion simulations. The UCVM has parallel extensions that use MPI to signicantly speed-up the extraction of material properties from California velocity models by using parallel extractions. This advanced usage requires the user to retrieve [UCVM souce code](https://github.com/sceccode/ucvm.git) from Github and compile it on a Linux-type system using GNU compilers.
+3. UCVM is used to build large simulation meshes for ground motion simulations. The UCVM has parallel extensions that use MPI to signicantly speed-up the extraction of material properties from California velocity models by using parallel extractions. This advanced usage requires the user to retrieve [UCVM souce code](https://github.com/sceccode/ucvm.git) from Github and compile it on a Linux-type system using GNU compilers.
 
 # Required Capilities
 * Casual UCVM users will probably find the [UCVM Webviewer](http://moho.scec.org/UCVM_web/web/viewer.php) easier to use. Researcher may want to use UCVM Docker images if they want to extract material properties from UCVM models for 100-1M data points. Queries below 100 pts might be easier using the website. Points more then 1M may require native installation of UCVM on a Linux server. 
