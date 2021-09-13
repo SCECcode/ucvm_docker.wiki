@@ -32,7 +32,6 @@ docker inspect image-id
  docker rm $(docker ps -a -q)
  docker rm -f $(docker ps -a -q)
  docker rmi $(docker images -q)
- docker rmi $(sudo docker images -q)
 </pre>
 
 ## Delete all 'untagged/dangling' (<none>) images
@@ -46,7 +45,7 @@ docker inspect image-id
 
 ## Standard Invocation of UCVM Image into Docker Container.
 The containerized version of ucvm assumes that the user will use a current_directory/target directory as the directory shared with the container.
- docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_cvmh:Thur1738
+ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_1210_cvms5:09131139
 
 ## Git clone used to minimize number of files retrieved
  git clone --depth 1 --branch <tag_name> <repo_url>
