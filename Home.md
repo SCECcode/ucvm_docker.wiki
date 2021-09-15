@@ -34,15 +34,29 @@ $ mkdir target
 * User runs the UCVM Docker image for "cvms5". This abbreviation maps to model named" CVM-S4.26"
 <pre>
 $ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_1210_cvms5:09131139
-<pre>
+</pre>
 
-Docker will look on your local system for the specific image "sceccode/ucvm_1210_cvms5:09131139" and it will look on Dockerhub and retrieve it from there when the image is not found locally.
+Docker will then look on your local system for the specific image "sceccode/ucvm_1210_cvms5:09131139" and it will look on Dockerhub and retrieve it from there when the image is not found locally.
 
 ## Example UCVM Image Use Case
 The Docker images contain a two part test program. Using a user on a Mac, with Docker installed and running, here's how to run the UCVM Docker image.
 * User moves to ucvm_docker directory on their Laptop
-cd /Users/maechlin/ucvm_docker
-* User 
+* mkdir /Users/maechlin/ucvm_docker
+* cd /Users/maechlin/ucvm_docker
+* User creates "target" directory for exchanging files with the UCVM Container
+* cd /Users/maechlin/ucvm_docker
+* mkdir target
+* ls /Users/maechlin/ucvm_docker/target
+* start Image (see above)
+* At the command line prompt at: /app/target
+<pre>
+cp ../make_mesh.py
+</pre>
+* Run make_mesh.py
+<pre>
+./make_mesh.py
+</pre>
+This will run a script that creates a 300K input data file called "grd.out" and writes it to the "target" directory. Then the make_mesh.py script uses that file to query each SCEC velocity models. Only queries for the "selected" CVM (in this case "cvms5") will succeed in this script. However the script provides a good example of how the UCVM Images can be used to extract properties for a moderate number of points.
 
 ## Contact
 software@scec.org
