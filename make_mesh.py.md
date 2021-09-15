@@ -1,4 +1,8 @@
-## Results using UCVM Docker image for cvms5 [aka CVM-S4.26] to run make_mesh.py
+## make_mesh.py outputs
+UCVM Docker images use the make_mesh.py as a test script. When run, it builds a grd.out file that discretizes the western US (this can take 20 minutes). Then make_mesh.py queries all avialable UCVM models using the grd.out grid point file. 
+
+When users runs make_mesh.py it queries 1D models and then each available 3d model. Only the 3D model installed in the UCVM Docker image should succeed. Below is an example of running make_mesh.py in a "cvms5" UCVM Docker image.
+
 <pre>
 (base) maechlin@Philip-James-MacBook ucvm_v21_10 % ./start.sh
 [ucvm@9739bbba4799 target]$ cp ../make_mesh.py .
