@@ -27,10 +27,15 @@ Using UCVM Docker images to run UCVM requires basic command line computing skill
 * User creates an Dockerhub [Dockerhub](https://hub.docker.com/) user account
 * User starts the Docker client on their local computer
 * User open a terminal window on their local computer
-* User creates a "target" directory where files will be saved after 
-** mkdir target
-* User run UCVM Docker image
-** docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_cvmh:07021555
+* User creates a "target" directory where files will be saved after container exits:
+<pre>
+$ mkdir target
+</pre>
+* User runs the UCVM Docker image for "cvms5". This abbreviation maps to model named" CVM-S4.26"
+<pre>
+$ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_1210_cvms5:09131139
+<pre>
+
 Docker will look on your local system for the specific image "sceccode/ucvm_1210_cvms5:09131139" and it will look on Dockerhub and retrieve it from there when the image is not found locally.
 
 ## Example UCVM Image Use Case
@@ -38,12 +43,6 @@ The Docker images contain a two part test program. Using a user on a Mac, with D
 * User moves to ucvm_docker directory on their Laptop
 cd /Users/maechlin/ucvm_docker
 * User 
-
-# Running UCVM Docker Images
-<pre>
-docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_cvmh:07021555
-</pre>
-
 
 ## Contact
 software@scec.org
