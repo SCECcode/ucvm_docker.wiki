@@ -1,6 +1,7 @@
 # UCVM Docker Instructions
-* [UCVM Home Page][home]
-* [UCVM Docker Home Page][dockerdocs]
+* [UCVM Home Page](https://github.com/sceccode/ucvm/wiki)
+* [How-to](How-to)
+* [Tutorials](Tutorials)
+* [Concepts](Concepts)
+* [Reference](Reference)
 
-[home]: https://github.com/sceccode/ucvm/wiki
-[dockerdocs]: https://github.com/sceccode/ucvm_docker/wiki
