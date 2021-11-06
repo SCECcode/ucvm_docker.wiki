@@ -18,3 +18,9 @@ This is the python3 version of ucvm in a docker container.
 8. sceccode/ucvm_1210_cvmh:09131731   (9.94GB)
 9. sceccode/ucvm_1210_cvmsi:09131731   (7.32GB)
 10. sceccode/ucvm_1210_cvms5:09131731   (9.63G)
+
+
+## Docker Client Software - Download
+Docker is an open-source platform to build, ship, and run applications, whether on laptops, data center virtual machines, or the cloud with OS-level virtualization. 
+- The official <a href="http://docs.docker.com">Docker documentation</a> 
+- The <a href="https://docs.docker.com/engine/reference/commandline/images/">Docker images</a> to setup your docker installation and step through the quickstart guide.
