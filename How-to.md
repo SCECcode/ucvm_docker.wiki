@@ -1,6 +1,6 @@
 * [Running UCVM Docker Images - Quickstart](#Quickstart)
 * [Determine Model in Image](#determine)
-* [Basic UCVM Queries](#Basic)
+* [Basic UCVM Queries](#Basic-UCVM-queries)
 * [Building Docker Images](#building)
 
 ## Quickstart
