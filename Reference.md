@@ -1,5 +1,5 @@
-*[Contents of ucvm_docker repo](#contents-of-repo)
-*[Docker Client Configuration](#docker-client-configuration)
+* [Contents of ucvm_docker repo](#contents-of-repo)
+* [Docker Client Configuration](#docker-client-configuration)
 
 ## Contents of Repo - UCVM Docker Versions
 Each subdirectory in this UCVM repo contains a slightly different dockerized version of UCVM. As a result, the Dockerfiles used to construct the images are somewhat different. We recommend using only the most recent Docker images, created using scripts in ucvm_v21_10
