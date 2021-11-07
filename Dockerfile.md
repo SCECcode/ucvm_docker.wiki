@@ -1,9 +1,7 @@
 ## This Dockerfile initial conditions are:
-The ucvm git repo target branch has been git cloned into the current directory, called ucvm.
-The ucvm_plotting git repo main branch has been git cloned into current directory, called ucvm_plotting.
-We used git clone commands that only retrieves files for a single branch, to save space.
-Also, in the ucvm subdirectory, I ran the ./get_large_files.py script and asked to save the southern California SCEC models including:
-cvms,cvmsh,cvms5,cvmsi,alabore,ivlsu,cvlsu
+1. The ucvm git repo target branch has been git cloned into the current directory, called ucvm.
+2. The ucvm_plotting git repo main branch has been git cloned into current directory, called ucvm_plotting.
+3. Also, in the ucvm subdirectory, I ran the ./get_large_files.py script and asked to save the southern California SCEC models including: cvms,cvmsh,cvms5,cvmsi,alabore,ivlsu,cvlsu
 
 ## Then, the Dockerfile gives instructions to:
 Start with a vanilla amazonlinux image.
