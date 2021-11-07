@@ -1,4 +1,9 @@
-## How to Run a UCVM Docker Image - Quickstart
+* [Running UCVM Docker Images - Quickstart](#Quickstart)
+* [Determine Model in Image](#determine)
+* [Basic UCVM Queries](#Basic)
+* [Building Docker Images](#building)
+
+## Quickstart
 UCVM Docker images contains UCVM software which can be run without a significant installation process. Users install the Docker client on their Laptops, and then use the Docker client software to run UCVM Docker images. Docker client software is available as a free software download for several operating systems including MacOS, Windows, and Linux.
 
 1. Install Docker Client on User Computer and Start Docker Client
@@ -25,7 +30,6 @@ UCVM Docker images contains UCVM software which can be run without a significant
 8. Create your own test_latlons.txt in your "target" directory
 - Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory. 
 - If you edit the /app/ucvm/conf/ucvm.conf file, since that file is in the container file system, file edits will be lost when the container exits.
-
 
 ## Determine Available Velocity Models
 During UCVM installation, the user is asked which velocity models they want installed. As a result, UCVM users need to know which velocity models are installed in their local system. The UCVM executable program, called ucvm_query, can be used to determine which velocity models are installed, as in this following example.
@@ -83,7 +87,7 @@ Installed Resources:
    map_etree : map i/f
 </pre>
 
-## ucvm_query
+## Basic UCVM Queries
 'ucvm_query' is the basic UCVM interface that queries velocity model of interest.
 
 <pre>
