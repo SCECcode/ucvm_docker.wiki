@@ -13,6 +13,18 @@ This was the first containerized version of UCVM created by the group. It showed
 This is the python3 version of ucvm in a docker container.
 
 ## Current UCVM Docker Images on Dockerhub
+1. ucvm_1210_cencal     11071411   f2764856b155   20 minutes ago      24.3GB
+2. ucvm_1210_wfcvm      11071411   4c32b3a2b8c7   30 minutes ago      6.34GB
+3. ucvm_1210_albacore   11071411   4803c4ad07aa   36 minutes ago      6.17GB
+4. ucvm_1210_cca        11071411   43ebd6ba0dc5   45 minutes ago      19.6GB
+5. ucvm_1210_cvlsu      11071411   cf38e5700bdd   53 minutes ago      6.17GB
+6. ucvm_1210_ivlsu      11071411   b6da74f7d259   58 minutes ago      6.17GB
+7. ucvm_1210_cvms       11071411   410ea1ac334d   About an hour ago   6.99GB
+8. ucvm_1210_cvmh       11071411   0abf5299be41   About an hour ago   9.92GB
+9. ucvm_1210_cvmsi      11071411   855687513870   About an hour ago   10.5GB
+10. ucvm_1210_cvms5      11071411   5f1eab3565cb   2 hours ago         9.53GB
+
+## Current UCVM Docker Images on Dockerhub
 1. sceccode/ucvm_1210_cencal:09131731   (9.04GB)
 2. sceccode/ucvm_1210_wfcvm:09131731   (6.44GB)
 3. sceccode/ucvm_1210_albacore:09131731   (6.27GB)
@@ -23,6 +35,7 @@ This is the python3 version of ucvm in a docker container.
 8. sceccode/ucvm_1210_cvmh:09131731   (9.94GB)
 9. sceccode/ucvm_1210_cvmsi:09131731   (7.32GB)
 10. sceccode/ucvm_1210_cvms5:09131731   (9.63G)
+
 
 
 ## Docker Client Software - Download
