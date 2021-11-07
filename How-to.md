@@ -118,8 +118,8 @@ The first three colums are the input values of lon (decimal degrees), lat (decim
 Basic steps
 1. create a build docker images directory
 2. git clone ucvm
-3. cd ucvm/largefiles and run get_large_files. Large files will be pulled from here into the ./src directory in the image
+3. cd ucvm/largefiles and run get_large_files. Large files will be pulled from here into the ./src directory in the image. This can be removed after all images are built
 4. git clone ucvm_docker
 5. cd into ucvm_docker/ucvm_v21_10
-6. git clone ucvm - this provides the src that will be copied into the image. Scripts will move the required large file in use
+6. git clone ucvm - this provides the src that will be copied into the image. Scripts will move the required large file in use. This ucvm directory can be removed after the images are built, and should not be added to the ucvm_docker repo.
 
