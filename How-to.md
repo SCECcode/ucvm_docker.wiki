@@ -1,9 +1,9 @@
-* [Running UCVM Docker Images - Quickstart](#Quickstart)
-* [Determine Model in Image](#determine)
+* [Running UCVM Docker Images - Quickstart](#Running-UCVM-Docker-Images---Quickstart)
+* [Determine Model in Image](#Determine-Models-in-image)
 * [Basic UCVM Queries](#Basic-UCVM-queries)
-* [Building Docker Images](#building)
+* [Building Docker Images](#building-docker-images)
 
-## Quickstart
+## Running UCVM Docker Images - Quickstart
 UCVM Docker images contains UCVM software which can be run without a significant installation process. Users install the Docker client on their Laptops, and then use the Docker client software to run UCVM Docker images. Docker client software is available as a free software download for several operating systems including MacOS, Windows, and Linux.
 
 1. Install Docker Client on User Computer and Start Docker Client
@@ -31,8 +31,8 @@ UCVM Docker images contains UCVM software which can be run without a significant
 - Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory. 
 - If you edit the /app/ucvm/conf/ucvm.conf file, since that file is in the container file system, file edits will be lost when the container exits.
 
-## Determine Available Velocity Models
-During UCVM installation, the user is asked which velocity models they want installed. As a result, UCVM users need to know which velocity models are installed in their local system. The UCVM executable program, called ucvm_query, can be used to determine which velocity models are installed, as in this following example.
+## Determine-Models-in-Image
+When UCVM Docker images are created, only selected velocity models are installed. This keeps the size of Docker images lower. As a result, UCVM Docker image users may want to know which velocity models are installed in their local system. The UCVM executable program, called ucvm_query, can be used to determine which velocity models are installed, as in this following example.
 <pre>
 $ ucvm_query -H
 </pre>
@@ -114,4 +114,4 @@ The first three colums are the input values of lon (decimal degrees), lat (decim
  -118.0000    34.0000   1000.000    280.896    390.000      cvmsi   3330.909   1945.594   2443.042       none      0.000      0.000      0.000      crust   3330.909   1945.594   2443.042
 </pre>
 
-## Building Docker Images
+## Building-Docker-Images
