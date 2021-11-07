@@ -1,7 +1,12 @@
+*[Contents of ucvm_docker repo](#contents-of-repo)
+*[Docker Client Configuration](#docker-client-configuration)
+
 ## Contents of Repo - UCVM Docker Versions
 Each subdirectory in this UCVM repo contains a slightly different dockerized version of UCVM. As a result, the Dockerfiles used to construct the images are somewhat different. We recommend using only the most recent Docker images, created using scripts in ucvm_v21_10
+
 ## ucvm_v21_10
 This is the most recent version of ucvm. It includes the base ucvm, plus one model per image. These images have been pushed to dockerhub and they are the preferred dockerized version. They do not include the python plotting libraries.
+
 ## miniucvm
 This was the first containerized version of UCVM created by the group. It showed proof of concept and a working Dockerfile
 ## py3ucvm
@@ -77,3 +82,13 @@ The containerized version of ucvm assumes that the user will use a current_direc
 ## Git clone used to minimize number of files retrieved
  git clone --depth 1 --branch <tag_name> <repo_url>
  --depth 1 is optional but if you only need the state at that one revision, you probably want to skip downloading all the history up to that revision.
+
+## Docker Client Configuration
+On the Mac Docker client, there is a dashboard.
+
+To build the bbp image, we ran out of memory during docker build.
+To minimize, we modified the setup_inputs.txt to select only the
+southern California region (and acceptance tests).
+
+We also raised the max image size to 200Gb.
+The resutling image, after first successful build was about 60GB.
