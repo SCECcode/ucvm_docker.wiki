@@ -8,10 +8,10 @@ yes (cvms)
 yes (cvmsi)
 no (cencal)
 yes (cvmh)
-no (albacore)
-no (cvlsu)
-no (ivlsu)
-no (wfcvm)
+yes (albacore)
+yes (cvlsu)
+yes (ivlsu)
+yes (wfcvm)
 </pre>
 
 <pre>
