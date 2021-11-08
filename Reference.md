@@ -1,18 +1,12 @@
+* [Current UCVM Docker Images](#current-ucvm-docker-images)
+* [Running a UCVM Docker Image](#running-a-ucvm-docker-image)
 * [Contents of ucvm_docker repo](#contents-of-repo)
+* [ucvm_v21_10](#ucvm_v21_10)
+* [Docker Client Software](#docker-client-software)
+* [Basic Docker Commands](#basic-docker-commands)
 * [Docker Client Configuration](#docker-client-configuration)
 
-## Contents of Repo - UCVM Docker Versions
-Each subdirectory in this UCVM repo contains a slightly different dockerized version of UCVM. As a result, the Dockerfiles used to construct the images are somewhat different. We recommend using only the most recent Docker images, created using scripts in ucvm_v21_10
-
-## ucvm_v21_10
-This is the most recent version of ucvm. It includes the base ucvm, plus one model per image. These images have been pushed to dockerhub and they are the preferred dockerized version. They do not include the python plotting libraries.
-
-## miniucvm
-This was the first containerized version of UCVM created by the group. It showed proof of concept and a working Dockerfile
-## py3ucvm
-This is the python3 version of ucvm in a docker container.
-
-## Current UCVM Docker Images on Dockerhub
+## Current UCVM Docker Images
 1. sceccode/ucvm_1210_cencal:11071611   (24.2GB)
 2. sceccode/ucvm_1210_wfcvm:11071611   (6.3GB)
 3. sceccode/ucvm_1210_albacore:11071611   (6.13GB)
@@ -24,15 +18,28 @@ This is the python3 version of ucvm in a docker container.
 9. sceccode/ucvm_1210_cvmsi:11071611   (10.4GB)
 10. sceccode/ucvm_1210_cvms5:11071611   (9.49G)
 
+## Running a UCVM Docker Image
+The containerized version of ucvm assumes that the user will use a current_directory/target directory as the directory shared with the container.
+ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_1210_cvms5:09131139
 
+## Contents of Repo
+Each subdirectory in this UCVM repo contains a slightly different dockerized version of UCVM. As a result, the Dockerfiles used to construct the images are somewhat different. We recommend using only the most recent Docker images, created using scripts in ucvm_v21_10
 
-## Docker Client Software - Download
+## ucvm_v21_10
+This is the most recent version of ucvm. It includes the base ucvm, plus one model per image. These images have been pushed to dockerhub and they are the preferred dockerized version. They do not include the python plotting libraries.
+
+## miniucvm
+This was the first containerized version of UCVM created by the group. It showed proof of concept and a working Dockerfile
+## py3ucvm
+This is the python3 version of ucvm in a docker container.
+
+## Docker Client Software
 Docker is an open-source platform to build, ship, and run applications, whether on laptops, data center virtual machines, or the cloud with OS-level virtualization. 
 - The official <a href="http://docs.docker.com">Docker documentation</a> 
 - The <a href="https://docs.docker.com/engine/reference/commandline/images/">Docker images</a> to setup your docker installation and step through the quickstart guide.
 
-## Basic Docker Commands for this project
- Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
+## Basic Docker Commands
+Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
 
 ## manipulate the container
 <pre>
@@ -75,14 +82,6 @@ docker inspect image-id
 </pre>
 ## Standard Build command - Avoid use of cached
  docker build --no-cache=true -t ucvm_cvmh:Thur1738 .
-
-## Standard Invocation of UCVM Image into Docker Container.
-The containerized version of ucvm assumes that the user will use a current_directory/target directory as the directory shared with the container.
- docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_1210_cvms5:09131139
-
-## Git clone used to minimize number of files retrieved
- git clone --depth 1 --branch <tag_name> <repo_url>
- --depth 1 is optional but if you only need the state at that one revision, you probably want to skip downloading all the history up to that revision.
 
 ## Docker Client Configuration
 On the Mac Docker client, there is a dashboard.
