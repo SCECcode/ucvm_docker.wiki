@@ -19,8 +19,21 @@
 10. sceccode/ucvm_1210_cvms5:11071611   (9.49G)
 
 ## Running a UCVM Docker Image
-The containerized version of ucvm assumes that the user will use a current_directory/target directory as the directory shared with the container.
- docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  ucvm_1210_cvms5:09131139
+The containerized version of UCVM assumes that the user will use a <current_directory>/target directory as the directory shared that is with the container.
+
+Then:
+1. Select a directory where they want to run ucvm_docker
+2. Create a subdirectory called "target". (e.g. mkdir target)
+3. Start the docker client on the user computer.
+4. Log into dockerhub so their docker client has permisson to downloads images from there
+4. Run the docker image, and mount the shared "target" subdirectory, with this command:
+<pre>
+ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_1210_cvms5:11071611
+</pre>
+
+If the image is not on the users computer, docker will retrieve it from docker hub and run it on the user computer. Once started, the terminal window where this command was issued, will change to a linux command line, and ucvm program will be installed in the resulting linux environment.
+
+More details provided in the [ucvm_docker how-to](How-to) section of this wiki.
 
 ## Contents of Repo
 Each subdirectory in this UCVM repo contains a slightly different dockerized version of UCVM. As a result, the Dockerfiles used to construct the images are somewhat different. We recommend using only the most recent Docker images, created using scripts in ucvm_v21_10
