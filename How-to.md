@@ -123,7 +123,7 @@ Basic steps
 5. cd into ucvm_docker/ucvm_v21_10
 6. git clone ucvm - this provides the src that will be copied into the image. Scripts will move the required large file in use. This ucvm directory can be removed after the images are built, and should not be added to the ucvm_docker repo.
 7. The Dockerfile and build process, for single images, makes use of a "feature" of the ucvm installation scripts, in which is only stages files that it finds in the largefiles directory. This is why the get_largefiles, lists many images, but the stagelarge files only stages one.
-8. Move the non-model large files into the ucvm_v21_10/largefiles subdirectory.
+8. Move the non-model large files into the ucvm_v21_10/ucvm/largefiles subdirectory.
 <pre>
 -rw-r--r--   1 maechlin  staff        1254 Nov  7 12:45 README
 -rwxr-xr-x   1 maechlin  staff        5101 Nov  7 12:45 check_largefiles_md5.py
