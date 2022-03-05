@@ -12,6 +12,7 @@ Then run basin_query, pointing it to a ucvm.conf file in /app/ucvm/conf
 $ basin_query -f /app/ucvm/conf/ucvm.conf -m cvmsi -v 2500 -d 6000 -i 10 < testpts.txt
 
 Results for this query are:
-
+<pre>
  -118.4800    34.2900   3780.000   3780.000   3780.000
  -118.4400    34.3200   4310.000   4310.000   4310.000
+</pre>
