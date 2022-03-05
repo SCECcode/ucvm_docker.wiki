@@ -1,3 +1,10 @@
 # Basin Query
+To use the basin_query command line paramter in the docker image, users can create an input file with points of interest.
+Note in this case, the input file has only long lat, and does not include depth value, since basin_query will search through a vertical profile
 
-basin_query -f /app/ucvm/conf/ucvm.conf -m cvmsi -v 2500 -d 6000 -i 10 < testpts.txt
+create testpts.txt
+-118.48 34.29
+
+Then run basin_query, pointing it to a ucvm.conf file in /app/ucvm/conf
+
+$ basin_query -f /app/ucvm/conf/ucvm.conf -m cvmsi -v 2500 -d 6000 -i 10 < testpts.txt
