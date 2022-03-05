@@ -4,8 +4,10 @@ Note in this case, the input file has only long lat, and does not include depth 
 
 create testpts.txt with these two lines in it:
 
+<pre>
 -118.48 34.29
 -118.44 34.32
+</pre>
 
 Then run basin_query, pointing it to a ucvm.conf file in /app/ucvm/conf
 
