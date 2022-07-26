@@ -1,13 +1,9 @@
-
 ## Docker Client Software
 Docker is an open-source platform to build, ship, and run applications, whether on laptops, data center virtual machines, or the cloud with OS-level virtualization. 
 - The official <a href="http://docs.docker.com">Docker documentation</a> 
 - The <a href="https://docs.docker.com/engine/reference/commandline/images/">Docker images</a> to setup your docker installation and step through the quickstart guide.
 
-## Basic Docker Commands
-Look at the README.md in this project under miniucvm, and testucvm for a set of docker commands.
-
-## manipulate the container
+## Manipulate the container
 <pre>
  docker --help
  docker container
@@ -46,15 +42,3 @@ docker inspect image-id
  docker rmi $(docker images -f dangling=true -q )
  docker rmi $(docker images -f dangling=true -q ) -f
 </pre>
-## Standard Build command - Avoid use of cached
- docker build --no-cache=true -t ucvm_cvmh:Thur1738 .
-
-## Docker Client Configuration
-On the Mac Docker client, there is a dashboard.
-
-To build the bbp image, we ran out of memory during docker build.
-To minimize, we modified the setup_inputs.txt to select only the
-southern California region (and acceptance tests).
-
-We also raised the max image size to 200Gb.
-The resutling image, after first successful build was about 60GB.
