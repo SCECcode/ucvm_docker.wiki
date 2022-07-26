@@ -3,10 +3,12 @@ SCEC's [UCVM Software](http://github.com/SCECcode/ucvm) is scientific software u
 
 This ucvm_docker repo contains scripts for running UCVM Docker Images. The scripts for creating (building) UCVM Docker Images and information about building UCVM docker images is not needed by most users. Those scripts are located in a separate github repository called [create_ucvm_docker](https://github.com/SCECcode/create_ucvm_docker).
 
-## Motivation for UCVM Docker Images
-Geoscientists interested in crustal seismic velocity information may use SCEC UCVM software as a standard method for querying the models. Here we prototype Docker-based distributions of UCVM and SCEC seismic velocity models. Scientists interested in querying any of 10 U.S. seismic velocity models can retrieve UCVM Docker images that include the model data, and query the model using the ucvm interface.
+## Benefit using UCVM Docker Images
+Geoscientists interested in crustal seismic velocity information may use SCEC UCVM software as a standard method for querying the models. 
 
 Compiling the UCVM distribution can be a challenge for researchers. SCEC is using Docker virtualization technology to simplify access to UCVM. By using Docker on their Linux, Mac, or PC, computer, users can run a pre-built version of UCVM easily.
+
+Here we provide Docker-based distributions of UCVM and SCEC seismic velocity models. Scientists interested in querying any of 10 U.S. seismic velocity models can retrieve UCVM Docker images that include the model data, and query the model using the ucvm interface.
 
 ## Ways to Access UCVM Velocity Models
 Users have serveral options for accessing the UCVM software:
