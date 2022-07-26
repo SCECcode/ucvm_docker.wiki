@@ -7,16 +7,16 @@
 * [Docker Client Configuration](#docker-client-configuration)
 
 ## Current UCVM Docker Images
-1. sceccode/ucvm_1210_cencal:11071611   (24.2GB)
-2. sceccode/ucvm_1210_wfcvm:11071611   (6.3GB)
-3. sceccode/ucvm_1210_albacore:11071611   (6.13GB)
-4. sceccode/ucvm_1210_cca:11071611   (19.5GB)
-5. sceccode/ucvm_1210_cvlsu:11071611   (6.13GB)
-6. sceccode/ucvm_1210_ivlsu:11071611   (6.13GB)
-7. sceccode/ucvm_1210_cvms:11071611   (6.95GB)
-8. sceccode/ucvm_1210_cvmh:11071611   (9.88GB)
-9. sceccode/ucvm_1210_cvmsi:11071611   (10.4GB)
-10. sceccode/ucvm_1210_cvms5:11071611   (9.49G)
+1. sceccode/ucvm_227_cencal:0710   (24.2GB)
+2. sceccode/ucvm_227_wfcvm:0710   (6.3GB)
+3. sceccode/ucvm_227_albacore:0710   (6.13GB)
+4. sceccode/ucvm_227_cca:0710  (19.5GB)
+5. sceccode/ucvm_227_cvlsu:0710   (6.13GB)
+6. sceccode/ucvm_227_ivlsu:0710   (6.13GB)
+7. sceccode/ucvm_227_cvms:0710   (6.95GB)
+8. sceccode/ucvm_227_cvmh:0710   (9.88GB)
+9. sceccode/ucvm_227_cvmsi:0710   (10.4GB)
+10. sceccode/ucvm_227_cvms5:0710   (9.49G)
 
 ## Running a UCVM Docker Image
 The containerized version of UCVM assumes that the user will use a <current_directory>/target directory as the directory shared that is with the container.
@@ -38,8 +38,8 @@ More details provided in the [ucvm_docker how-to](How-to) section of this wiki.
 ## Contents of Repo
 Each subdirectory in this UCVM repo contains a slightly different dockerized version of UCVM. As a result, the Dockerfiles used to construct the images are somewhat different. We recommend using only the most recent Docker images, created using scripts in ucvm_v21_10
 
-## ucvm_v21_10
-This is the most recent version of ucvm. It includes the base ucvm, plus one model per image. These images have been pushed to dockerhub and they are the preferred dockerized version. They do not include the python plotting libraries.
+## ucvm_227
+This is the most recent version of ucvm. It includes the base ucvm, plus one model per image. These images have been pushed to dockerhub and they are the preferred dockerized version. This image does include the UCVM python plotting libraries.
 
 ## miniucvm
 This was the first containerized version of UCVM created by the group. It showed proof of concept and a working Dockerfile
