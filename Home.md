@@ -122,6 +122,8 @@ UCVM_query runs and prints the results to the screen. To save the results, users
 </pre>
 This will output a file to the "target" directory. This file will be accessible on the Users computer even after the Docker image exits.
 
+Information on how to interrept the UCVM_query results are provided on the main [UCVM Documentation](https://github.com/SCECcode/ucvm/wiki)
+
 * Additional Users notes:   
 Create your own test_latlons.txt in your "target" directory
 Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory.
