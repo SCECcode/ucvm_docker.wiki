@@ -9,7 +9,25 @@ SCEC's UCVM velocity model software is designed to run on Linux computers, and t
 
 We want to build a docker image that will run in a docker container. UCVM has a complex make process, that tries to  build codes on linux with gcc compilers, based on configure, autoconf, and automake.
 
-## Terms
+UCVM software framework presents testing, development, and distribution challenges because it is written in multiple computing languages, and it must be compiled before used. Also, it is extensible, so new codes are added frequently. Also it has a lot of added capabilities, which may be configured.
+
+To simplify development, we selected a scientific Linux computing environment as our target computer platform. We develop and test on this environment because that's were our big users, HPC modelers, tend to run. We don't maintain support for multiple computing platforms.
+
+We tried to meet the needs of Mac, Windows users using virtualization, first Virtual Box, then Docker.
+
+Docker is offered by many scientific computing groups and looks to become an alternative to Virtual Box. Some groups can convert their Docker image into singularity images which can run on supercomputers.
+
+## Previous use of Virtual Box
+In 2017, SCEC created Virtual Box versions of our UCVM and Broadband Platform software. The images we created for thos workshop are posted online. However, Virtual Box has updated, and the older images no longer run. We have not diagnossed the problems.
+
+An important limitation for Virtual Box is defining all needed disk space when you define the image. It is difficult for the users to re-define availalbe disk space.
+
+Also, moving files in and out of the Virtual box was a common issue. ftping them was common. There was filesharing capabilities in virtual box, but they required some extensions and they were difficult to get working in a reliable manner.
+
+## Base Docker Image:
+We'd like our docker image to be as close to our ucvm development environment as possible. To help future users minimize costs, we based our image on rockylinux (a centos-like distribution), then we added selected software packages including gcc, python, automake and others.
+
+## Virtual Machine and Docker Terminology
 We call files with executable commands "images". We have posted UCVM images onto dockerhub
 When we startup and image, and run the image, we call the running image a "container". The container includes SCEC's scientific software (UCV), as well as the operating system and other files needed to run the software.
 
@@ -22,9 +40,4 @@ In order to use the Docker version of UCVM, users must (1) be comfortable using 
 In addition, users must be comfortable invoking the container on their system. There is an expected directory structure, specificall, there should be a "/target" subdirectory in the location where the command is issued. Also, the Docker invocation includes parameters (--rm and -it) with single and double dashes, environment variable references $(pwd), and operating system level commands (e.g. mount, bind). Although the invocation looks complex, once the container is running, it works much like a previous UCVM installations.
 
 ## Distribution Format
-To help avoid large Docker images, we put one CVM into each image. The idea (for now) is that you can get as many of the images as you like.
-
-We have a single Dockerfile we use to create image.
-The only change is the input response to the ./ucvm_setup.py < setup_inputs.py
-
-This files has text lines that say yes or no. Each yes/no response in this setup_inputs.txt file represents user inputs. At this point, we are only putting one model in each image, so there is only one "yes" for any of these input setup_input files.
+To help avoid large Docker images, we put one CVM into each image. The idea (for now) is that you can get as many of the images as you like, but you do not get all UCVM models in a single Docker image, because that image would be excessively large.
