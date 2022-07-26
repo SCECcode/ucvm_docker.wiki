@@ -1,10 +1,5 @@
 * [Current UCVM Docker Images](#current-ucvm-docker-images)
 * [Running a UCVM Docker Image](#running-a-ucvm-docker-image)
-* [Contents of ucvm_docker repo](#contents-of-repo)
-* [ucvm_v21_10](#ucvm_v21_10)
-* [Docker Client Software](#docker-client-software)
-* [Basic Docker Commands](#basic-docker-commands)
-* [Docker Client Configuration](#docker-client-configuration)
 
 ## Current UCVM Docker Images
 1. sceccode/ucvm_227_cencal:0710   (24.2GB)
