@@ -29,7 +29,7 @@ We'd like our docker image to be as close to our ucvm development environment as
 
 ## Virtual Machine and Docker Terminology
 We call files with executable commands "images". We have posted UCVM images onto dockerhub
-When we startup and image, and run the image, we call the running image a "container". The container includes SCEC's scientific software (UCV), as well as the operating system and other files needed to run the software.
+When we startup an image, and run the image, we call the running image a "container". The container includes SCEC's scientific software (UCVM), as well as the operating system and other files needed to run the software.
 
 ## Potential Benefits of using Docker
 An important benefit of the Docker version of UCVM model is they can be run, using Docker, on most modern computers. UCVM is designed to run on Linux systems, but through the use of Docker, UCVM can run on Mac, and Windows as well.
@@ -37,17 +37,17 @@ An important benefit of the Docker version of UCVM model is they can be run, usi
 ## Challenges using Docker
 In order to use the Docker version of UCVM, users must (1) be comfortable using UCVM from the command line. Once the UCVM container is running, Users issues standard command line UCVM queries, such as "ucvm_query".
 
-In addition, users must be comfortable invoking the container on their system. There is an expected directory structure, specificall, there should be a "/target" subdirectory in the location where the command is issued. Also, the Docker invocation includes parameters (--rm and -it) with single and double dashes, environment variable references $(pwd), and operating system level commands (e.g. mount, bind). Although the invocation looks complex, once the container is running, it works much like a previous UCVM installations.
+In addition, users must be comfortable invoking the container on their system. There is an expected directory structure, specifically, there should be a "/target" subdirectory in the location where the command is issued. Also, the Docker invocation includes parameters (--rm and -it) with single and double dashes, environment variable references $(pwd), and operating system level commands (e.g. mount, bind). Although the invocation looks complex, once the container is running, it works much like a standard UCVM installations.
 
 ## Distribution Format
-To help avoid large Docker images, we put one CVM into each image. The idea (for now) is that you can get as many of the images as you like, but you do not get all UCVM models in a single Docker image, because that image would be excessively large.
+To help avoid large Docker images, we put one CVM into each image. The idea (for now) is that you can retrieve as many of the images as you like, but you do not get all UCVM models in a single Docker image, because that image would be excessively large. The primary disadvantage of this approach is that users cannot "tile" seismic veloicty models as easily. UCVM Tiling allows users to specify a list of velocity models (e.g. -m cvms5,cvmh,cvms) and UCVM will query them in order until it finds material properties defined for a given point. All models referenced in the -m model list must be installed for this UCVM command to work. If you wish to tile multiple seismic velocity models, users may need to do a full installation on a linux system and install all needed models.
 
 ## Potential Benefits to Research using UCVM Docker Images
-- Full UCVM software installation is not needed. Downloading UCVM Docker images is simple.
-- UCVM software is now portable to previously unsupported operating systems including Mac and Windows.
-- Docker images with individual models require less disk space on users computers. Users can retreieve, usem remove images easily.
+* Full UCVM software installation is not needed. Downloading UCVM Docker images is simple.
+* UCVM software is now portable to previously unsupported operating systems including Mac and Windows.
+* Docker images with individual models require less disk space on users computers. Users can retreieve, usem remove images easily.
 
 ## Potential Limitations
-- Users must be comfortable running ucvm from a command line interface. This over means they are creating output files, and extracting selected information for plotting.
-- Users must work within limits of images and local computers. There are some ucvm problems, such as creating simulation meshes, that won't run on laptops. So users need to understand large-scale usage will probably require installation of UCVM on Linux systems with MPI.
-- UCVM is used on supercomputers, for example, to build simulation meshes. The docker version of UCVM may not work for this purpose. There may be a query limit on number of inputs points that an image can query.
+* Users must be comfortable running ucvm from a command line interface. This over means they are creating output files, and extracting selected information for plotting.
+* Users must work within limits of images and local computers. There are some ucvm problems, such as creating simulation meshes, that won't run on laptops. So users need to understand large-scale usage will probably require installation of UCVM on Linux systems with MPI.
+* UCVM is used on supercomputers, for example, to build simulation meshes. The docker version of UCVM may not work for this purpose. There may be a query limit on number of inputs points that an image can query.
