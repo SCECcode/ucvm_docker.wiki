@@ -38,7 +38,5 @@ ucvm_query -f /app/ucvm/conf/ucvm.conf -m ivlsu < test_latlons.txt > test_result
 
 Users need to change the -m [ivlsu,cvclsu,cvms,cvms5,...etc] to the model abbreviation they want to query.
 
-## User commands
-
 ## More Information
 https://github.com/sceccode/ucvm_docker
