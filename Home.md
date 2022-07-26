@@ -104,15 +104,28 @@ The following steps, move the test programs from their place in the Docker image
 (Python2) [maechlin@1a1dea59d47e target]$ pwd
 /app/target
 </pre>
-* At the command line prompt at: /app/target
+* At the command line prompt at: /app/target, the user can run a ucvm_query test query
 <pre>
-(Python2) [maechlin@1a1dea59d47e target]$ cp ../make_mesh.py .
-(Python2) [maechlin@1a1dea59d47e target]$ ./make_mesh.py
-Creating grd.out file.
-/app/ucvm/utilities/makegrid.sh
-Generating grid
+(Python2) [maechlin@1a1dea59d47e target]$ ucvm_query -f /app/ucvm/conf/ucvm.conf -m cvms5 < /app/test_latlons.txt
+Using Geo Depth coordinates as default mode.
+ -118.0000    34.0000      0.000    284.191    580.043      cvms5   1857.303    910.278   2061.182       none      0.000      0.000      0.000      crust   1857.303    910.278   2061.182
+ -118.0000    34.0000     50.000    284.191    580.043      cvms5   1924.967    949.979   2080.163       none      0.000      0.000      0.000      crust   1924.967    949.979   2080.163
+ -118.0000    34.0000    100.000    284.191    580.043      cvms5   1992.631    989.680   2098.196       none      0.000      0.000      0.000      crust   1992.631    989.680   2098.196
+ -118.0000    34.0000    500.000    284.191    580.043      cvms5   2533.943   1307.287   2212.444       none      0.000      0.000      0.000      crust   2533.943   1307.287   2212.444
+ -118.0000    34.0000   1000.000    284.191    580.043      cvms5   3097.641   1779.642   2312.024       none      0.000      0.000      0.000      crust   3097.641   1779.642   2312.024
 </pre>
-This will run a script that creates a 300K input data file called "grd.out" and writes it to the "target" directory. Then the make_mesh.py script uses that file to query each SCEC velocity models. Only queries for the "selected" CVM (in this case "cvms5") will succeed in this script. However the script provides a good example of how the UCVM Images can be used to extract properties for a moderate number of points.
+This inputs an example input file "test_latlons.txt" to ucvm_query, references a ucvm configuration file in the image located at "/app/ucvm/conf/ucvm.conf" and specifies that the model to be queried is "cvms5".
+
+UCVM_query runs and prints the results to the screen. To save the results, users can redirect the outputs to a file this way:
+<pre>
+(Python2) [maechlin@1a1dea59d47e target]$ ucvm_query -f /app/ucvm/conf/ucvm.conf -m cvms5 < /app/test_latlons.txt > /app/target/cvms5_test_latlons.tx
+</pre>
+This will output a file to the "target" directory. This file will be accessible on the Users computer even after the Docker image exits.
+
+* Additional Users notes:   
+Create your own test_latlons.txt in your "target" directory
+Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory.
+If you edit the /app/ucvm/conf/ucvm.conf file, since that file is in the container file system, file edits will be lost when the container exits.
 
 ## Contact
 software@scec.org
