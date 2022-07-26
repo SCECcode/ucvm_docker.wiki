@@ -31,11 +31,11 @@ Using UCVM Docker images to run UCVM requires basic command line computing skill
 * User creates an Dockerhub [Dockerhub](https://hub.docker.com/) user account
 * User open a terminal window on their local computer
 * User creates a "target" directory where files will be saved after container exits:
-* User starts the Docker client on their local computer
 <pre>
 $ mkdir target
 </pre>
-* User runs the UCVM Docker image for "cvms5". This abbreviation maps to model named" CVM-S4.26"
+* User starts the Docker client on their local computer
+* User runs the UCVM Docker image for "cvms5". This abbreviation maps to southern California seismic velocity model named" CVM-S4.26"
 <pre>
 $ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
 </pre>
