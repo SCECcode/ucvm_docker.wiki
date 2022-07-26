@@ -47,16 +47,15 @@ Using a user on a Mac, with Docker installed and running, here's how to run the 
 * User goes to Dockerhub and log into dockerhub. This enables them to access docker images on dockerhub
 [Dockerhub Home Page](https://hub.docker.com/)
 * User starts Docker client on their laptop. On a Mac, a Docker Client is started by double clicking on the Docker Icon (which is a whale) in the applications directory.
-* User moves to ucvm_docker directory on their Laptop
-* mkdir /Users/maechlin/ucvm_docker
-* cd /Users/maechlin/ucvm_docker
-* User creates "target" directory for exchanging files with the UCVM Container
-* cd /Users/maechlin/ucvm_docker
-* mkdir target
-* ls /Users/maechlin/ucvm_docker/target
-* Start UCVM Docker Image using docker "run" command
+* User moves to ucvm_docker directory on their Laptop, and creates a subdirectory. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
 <pre>
-docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
+cd /Users/maechlin/ucvm_docker
+mkdir /Users/maechlin/ucvm_docker
+ls /Users/maechlin/ucvm_docker/target
+</pre>
+* Start UCVM Docker Image using docker "run" command. The docker run command below define how the "target" directory is shared (mounted) by the container and the users computer, and it specifies the UCVM Docker image to run as "sceccode/ucvm_227_cvms5:0710".
+<pre>
+$ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
 </pre>
 This will download the docker image from Dockerhub. The UCVM docker images are 15 to 30 Gb in size. This means that the first time the user tries to run the Docker image, the image must be downloaded from Dockerhub to their computer. Depending on their network speed, this download process can take 10minutes to 1 hour. However, after the image is downloaded the first time, it will be cached on the users computer, and it will start-up immediately without being downloaded again.
 <pre>
@@ -92,7 +91,7 @@ c89f4eaf5bff: Pull complete
 Digest: sha256:66478363917921e3811d926d2be99db1c8eda34cddc51084e683ce6c8cec506d
 Status: Downloaded newer image for sceccode/ucvm_227_cvms5:0710
 </pre>
-* When the image download complete, the terminal window where the user invoked the "docker run...." command will present a Linux command line, like this:
+* When the image download is complete, the terminal window where the user invoked the "docker run...." command will present a Linux command line, like this:
 <pre>
 (Python2) [maechlin@0ab6b1fb9ae6 target]$ 
 </pre>
@@ -116,7 +115,7 @@ Using Geo Depth coordinates as default mode.
  -118.0000    34.0000    500.000    284.191    580.043      cvms5   2533.943   1307.287   2212.444       none      0.000      0.000      0.000      crust   2533.943   1307.287   2212.444
  -118.0000    34.0000   1000.000    284.191    580.043      cvms5   3097.641   1779.642   2312.024       none      0.000      0.000      0.000      crust   3097.641   1779.642   2312.024
 </pre>
-This inputs an example input file "test_latlons.txt" to ucvm_query, references a ucvm configuration file in the image located at "/app/ucvm/conf/ucvm.conf" and specifies that the model to be queried is "cvms5".
+This (1) inputs an example input file "test_latlons.txt" to ucvm_query, (2) references a ucvm configuration file in the image located at "/app/ucvm/conf/ucvm.conf", and (3) specifies that the model to be queried is "cvms5".
 
 UCVM_query runs and prints the results to the screen. To save the results, users can redirect the outputs to a file this way:
 <pre>
@@ -126,10 +125,10 @@ This will output a file to the "target" directory. This file will be accessible 
 
 Information on how to interrept the UCVM_query results are provided on the main [UCVM Documentation](https://github.com/SCECcode/ucvm/wiki)
 
-* Additional Users notes:   
-Create your own test_latlons.txt in your "target" directory
-Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory.
-If you edit the /app/ucvm/conf/ucvm.conf file, since that file is in the container file system, file edits will be lost when the container exits.
+## Additional Users notes:   
+* Users can create your own test_latlons.txt in your "target" directory, and this file will preserved after the Docker image exits.
+* Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory.
+* If you edit the /app/ucvm/conf/ucvm.conf file, since that file is in the container file system, file edits will be lost when the container exits.
 
 ## Contact
 software@scec.org
