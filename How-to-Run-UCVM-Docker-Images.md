@@ -28,7 +28,7 @@ UCVM Docker images contains UCVM software which can be run without a significant
 5. The images starts and users sees a Linux bash shell command line prompt as user "ucvm" in directory: /app/target
  
 7. Run a ucvm_query test query
-- $ucvm_query -f /app/ucvm/conf/ucvm.conf -m cvmh < /app/test_latlons.txt
+- $ucvm_query -f /app/ucvm/conf/ucvm.conf -m cvms5 < /app/test_latlons.txt
 
 8. Create your own test_latlons.txt in your "target" directory
 - Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory. 
