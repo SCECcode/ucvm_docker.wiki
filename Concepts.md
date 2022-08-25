@@ -19,7 +19,7 @@ An important limitation for Virtual Box is defining all needed disk space when y
 
 Also, moving files in and out of the Virtual box was a common issue. There was filesharing capabilities in virtual box, but they required some extensions and they were difficult to configure to work in a reliable manner.
 
-## Virtual Machine and Docker Image:
+## Virtual Machine and Docker Image
 We call files with executable commands, "images". We have posted UCVM images onto dockerhub which is publicly accessible.
 When we startup an image, and run the image, we call the running image a "container". The container includes SCEC's scientific software (UCVM), as well as the operating system and other files needed to run the software.
 We'd like our docker image to be as close to our ucvm development environment as possible. To help future users minimize costs, we based our image on rockylinux (a centos-like distribution), then we added required software packages including gcc, python, automake and others.
