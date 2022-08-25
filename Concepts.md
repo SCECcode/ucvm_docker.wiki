@@ -9,9 +9,7 @@ SCEC's UCVM velocity model software is designed to run on Linux computers, and t
 
 To simplify development, we selected a scientific Linux computing environment as our target computer platform. We develop and test on this environment because that's where our main users, the  HPC modelers, tend to run. We don't maintain support for multiple computing platforms.
 
-We tried to meet the needs of Mac, Windows users using virtualization, first Virtual Box, and now, Docker.
-
-We believe we can leverage computer virtualization to help users avoid the long UCVM installation process. This github repo contains codes and documents for a prototype version of UCVM distributed as docker images. 
+We believe we can leverage computer virtualization to help users avoid the long UCVM installation process.  We tried to meet the needs of Mac, Windows users using virtualization, first Virtual Box, and now, Docker.  This github repo contains codes and documents for a prototype version of UCVM distributed as docker images.  
 
 Docker is offered by many scientific computing groups and gradually becoming an alternative to Virtual Box. Some groups has converted their Docker image into singularity images which can run on supercomputers.
 
