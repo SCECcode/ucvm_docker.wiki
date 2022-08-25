@@ -11,7 +11,7 @@ To simplify development, we selected a scientific Linux computing environment as
 
 We believe we can leverage computer virtualization to help users avoid the long UCVM installation process.  We tried to meet the needs of Mac, Windows users using virtualization, first Virtual Box, and now, Docker.  This github repo contains codes and documents for a prototype version of UCVM distributed as docker images.  
 
-Docker is offered by many scientific computing groups and gradually becoming an alternative to Virtual Box. Some groups has converted their Docker image into singularity images which can run on supercomputers.
+Docker is offered by many scientific computing groups and becoming an alternative to Virtual Box. Some groups has converted their Docker image into singularity images which can run on supercomputers.
 
 ## Previous use of Virtual Box
 In 2017, SCEC created Virtual Box versions of our UCVM and Broadband Platform software. The images we created for those workshop are posted online. However, Virtual Box has updated, and the older images no longer run. We have not diagnossed the problems.
@@ -20,15 +20,12 @@ An important limitation for Virtual Box is defining all needed disk space when y
 
 Also, moving files in and out of the Virtual box was a common issue. There was filesharing capabilities in virtual box, but they required some extensions and they were difficult to configure to work in a reliable manner.
 
-## Base Docker Image:
-We'd like our docker image to be as close to our ucvm development environment as possible. To help future users minimize costs, we based our image on rockylinux (a centos-like distribution), then we added selected software packages including gcc, python, automake and others.
-
-## Virtual Machine and Docker Terminology
+## Virtual Machine and Docker Image:
 We call files with executable commands, "images". We have posted UCVM images onto dockerhub which is publicly accessible.
 When we startup an image, and run the image, we call the running image a "container". The container includes SCEC's scientific software (UCVM), as well as the operating system and other files needed to run the software.
-
-## Potential Benefits of using Docker
+We'd like our docker image to be as close to our ucvm development environment as possible. To help future users minimize costs, we based our image on rockylinux (a centos-like distribution), then we added required software packages including gcc, python, automake and others.
 An important benefit of the Docker version of UCVM model is they can be run, using Docker, on most modern computers. UCVM is designed to run on Linux systems, but through the use of Docker, UCVM can run on Mac, and Windows as well.
+
 
 ## Challenges using Docker
 In order to use the Docker version of UCVM, users must (1) be comfortable using UCVM from the command line. Once the UCVM container is running, Users issues standard command line UCVM queries, such as "ucvm_query".
