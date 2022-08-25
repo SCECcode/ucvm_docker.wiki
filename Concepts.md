@@ -35,7 +35,7 @@ In addition, users must be comfortable invoking the container on their system. T
 ## Distribution Format
 To help avoid large Docker images, we put one CVM into each image. The rational is that you can retrieve as many of the images as you like, but you do not get all UCVM models in a single Docker image, because that image would be excessively large.
 
-## Potential Benefits to Research using UCVM Docker Images
+## Potential Benefits to using UCVM Docker Images
 * If full UCVM software installation is not needed, running UCVM Docker images is simple.
 * UCVM software is now portable to previously unsupported operating systems including Mac and Windows.
 * Docker images with individual models require less disk space on users computers. Users can retreieve and/or remove images easily.
