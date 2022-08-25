@@ -1,8 +1,7 @@
 * [Motivation](#motiviation-for-creating-ucvm-docker-images)
-* [Terms](#terms)
-* [Potential Benefits](#potential-benefits-of-using-docker)
-* [Challenges Using Docker](#challenges-using-docker)
 * [Distribution Format](#distribution-format)
+* [Potential Benefits](#potential-benefits-to-using-ucvm-docker-images)
+* [Potential Limitations](#potential-limitaitions)
 
 ## Motivation for Creating UCVM Docker Images
 SCEC's UCVM velocity model software is designed to run on Linux computers, and the software must be installed, compiled, and tested on the users system before routine use.  UCVM software framework presents testing, development, and distribution challenges because it is written in multiple computing languages and new codes are added frequently. Also it has many added capabilities, which may be configured.
