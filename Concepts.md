@@ -24,7 +24,7 @@ Also, moving files in and out of the Virtual box was a common issue. There was f
 We call files with executable commands, "images". We have posted UCVM images onto dockerhub which is publicly accessible.
 When we startup an image, and run the image, we call the running image a "container". The container includes SCEC's scientific software (UCVM), as well as the operating system and other files needed to run the software.
 We'd like our docker image to be as close to our ucvm development environment as possible. To help future users minimize costs, we based our image on rockylinux (a centos-like distribution), then we added required software packages including gcc, python, automake and others.
-An important benefit of the Docker version of UCVM model is they can be run, using Docker, on most modern computers. UCVM is designed to run on Linux systems, but through the use of Docker, UCVM can run on Mac, and Windows as well.
+An important benefit of the Docker version of UCVM model is they can be run, using Docker, on most modern computers with no additonal installation. 
 
 
 ## Challenges using Docker
@@ -44,4 +44,4 @@ To help avoid large Docker images, we put one CVM into each image. The rational 
 * Users must work within limits of images and local computers. UCVM is used on supercomputers,
 for example, to build simulation meshes. The docker version of UCVM may not work for this purpose on laptops. There may be a query limit on number of inputs points that an image can query.
 So users need to understand large-scale usage will probably require native installation of UCVM on Linux systems with MPI.
-* Users cannot "tile" seismic veloicty models. UCVM Tiling allows users to specify a list of velocity models (e.g. -m cvms5,cvmh,cvms) and UCVM will query them in order until it finds material properties defined for a given point. All models referenced in the -m model list must be installed for this UCVM command to work. If you wish to tile multiple seismic velocity models, users may need to do a full installation on a linux system and install all needed models.
+* Users cannot "tile" seismic veloicty models. UCVM Tiling allows users to specify a list of velocity models (e.g. -m cvms5,cvmh,cvms) and UCVM will query them in order until it finds material properties defined for a given point. All models referenced in the -m model list must be installed for this UCVM command to work. If you wish to tile multiple seismic velocity models, users may need to do a full UCVM installation on a linux system and install all needed models.
