@@ -22,12 +22,12 @@ Also, moving files in and out of the Virtual box was a common issue. There was f
 ## Virtual Machine and Docker Image
 We call files with executable commands, "images". We have posted UCVM images onto dockerhub which is publicly accessible.
 When we startup an image, and run the image, we call the running image a "container". The container includes SCEC's scientific software (UCVM), as well as the operating system and other files needed to run the software.
-We'd like our docker image to be as close to our ucvm development environment as possible. To help future users minimize costs, we based our image on rockylinux (a centos-like distribution), then we added required software packages including gcc, python, automake and others.
+We'd like our docker image to be as close to our ucvm development environment as possible. We based our image on rockylinux (a centos-like distribution), then we added required software packages including gcc, python, automake and others.
 An important benefit of the Docker version of UCVM model is they can be run, using Docker, on most modern computers with no additonal installation. 
 
 
 ## Challenges using Docker
-In order to use the Docker version of UCVM, users must (1) be comfortable using UCVM from the command line. Once the UCVM container is running, Users issues standard command line UCVM queries, such as "ucvm_query".
+In order to use the Docker version of UCVM, users must be comfortable using UCVM from the command line. Once the UCVM container is running, Users issues standard command line UCVM queries, such as "ucvm_query".
 
 In addition, users must be comfortable invoking the container on their system. There is an expected directory structure, specifically, there should be a "/target" subdirectory in the location where the command is issued. Also, the Docker invocation includes parameters (--rm and -it) with single and double dashes, environment variable references $(pwd), and operating system level commands (e.g. mount, bind). Although the invocation looks complex, once the container is running, it works much like a standard UCVM installations.
 

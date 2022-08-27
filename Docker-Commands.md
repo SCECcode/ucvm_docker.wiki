@@ -1,5 +1,5 @@
 ## Docker Client Software
-Docker is an open-source platform to build, ship, and run applications, whether on laptops, data center virtual machines, or the cloud with OS-level virtualization. 
+Docker is an open-source platform to build, distribute, and run applications, whether on laptops, data center virtual machines, or the cloud with OS-level virtualization. 
 - The official <a href="http://docs.docker.com">Docker documentation</a> 
 - The <a href="https://docs.docker.com/engine/reference/commandline/images/">Docker images</a> to setup your docker installation and step through the quickstart guide.
 
@@ -19,9 +19,9 @@ docker inspect image-id
 
 ## Basic Docker Commands
 <pre>
-* This lists images and containers that will be removed with the command above
+* This lists images and containers
   docker ps -a
-* This command builds a docker image and tages
+* This command builds a docker image with a tag and runs it
   docker build --rm -t ucvm:06291139 .
   docker run -it ucvm:06291139
 </pre>
