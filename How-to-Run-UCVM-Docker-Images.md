@@ -11,13 +11,12 @@ UCVM Docker images contains UCVM software which can be run without a significant
 - Increase Docker configuration to 2 CPUs and 50GB memory
 
 2. Open a terminal window on your local computer, and create a directory where you will run UCVM.
-- mkdir /Users/maechlin/ucvm_docker
-- cd /Users/maechlin/ucvm_docker
+- mkdir ucvm_docker
+- cd ucvm_docker
 
 3. Create a "target" directory where UCVM files are input/output
-- cd /Users/maechlin/ucvm_docker
 - mkdir target
-- ls /Users/maechlin/ucvm_docker/target
+- ls target
 
 4. Download the UCVM image from the Dockerhub and start the UCVM Docker image using the docker run command below. The image is about 6GB so download time might be minutes or longer depending on network bandwidth.
 

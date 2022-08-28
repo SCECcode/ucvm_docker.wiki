@@ -21,6 +21,8 @@ docker inspect image-id
 <pre>
 * This lists images and containers
   docker ps -a
+* This command list docker images from dockerhub under sceccode name space 
+  docker search sceccode/ucvm
 * This command builds a docker image with a tag and runs it
   docker build --rm -t ucvm:06291139 .
   docker run -it ucvm:06291139

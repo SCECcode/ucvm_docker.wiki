@@ -2,8 +2,13 @@
 ## Overview of Running an UCVM Docker Image
 * User installs [Docker](https://docker.com) client software on their computer (Mac,Windows,Linux)
 * User creates an Dockerhub [Dockerhub](https://hub.docker.com/) user account
+* User goes to Dockerhub and log into dockerhub. This enables them to access docker images on dockerhub
+* User starts Docker client on their laptop. On a Mac, a Docker Client is started by double clicking on the Docker Icon (which is a whale) in the applications directory.
 * User open a terminal window on their local computer
-* User creates a "target" directory where files will be saved after container exits:
+
+* User move to XXXX
+
+* User creates a "target" directory where files will be accessible even after container exits. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
 <pre>
 $ mkdir target
 </pre>
@@ -16,7 +21,7 @@ $ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/
 Docker will then look on your local system for the specific image "sceccode/ucvm_227_cvms5:0710" and it will look on Dockerhub and retrieve it from there when the image is not found locally.
 
 ## Example UCVM Docker Image Use Case
-Using a user on a Mac, with Docker installed and running, here's how to run the UCVM Docker image. The UCVM Docker image contains a small test program that the user can run to confirm the image is working properly on their laptop.
+The UCVM Docker image contains a small test program that the user can run to confirm the image is working properly on their laptop.
 * User goes to Dockerhub and log into dockerhub. This enables them to access docker images on dockerhub
 [Dockerhub Home Page](https://hub.docker.com/)
 * User starts Docker client on their laptop. On a Mac, a Docker Client is started by double clicking on the Docker Icon (which is a whale) in the applications directory.
