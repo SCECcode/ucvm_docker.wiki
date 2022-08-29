@@ -1,22 +1,13 @@
 ## Installation
 
-Running UCVM Docker images requires setting up a local Docker environment. 
-
-### Docker Quickstart
-
-* User downloads and installs the Docker client from [Dockerhub Home Page](https://docker.com) on their computer (Mac,Windows,Linux)
-* User creates a Docker user account on [Dockerhub](https://hub.docker.com/)
-* User goes to Dockerhub and log into dockerhub. This enables them to access docker images on dockerhub
-* User starts Docker client on their laptop. On a Mac, a Docker Client is started by double clicking on the Docker Icon (which is a whale) in the applications directory.
-
-### Overview of Running an UCVM Docker Image
+## Overview of Running an UCVM Docker Image
 
 * User open a terminal window on their local computer and go to a directory where you will run UCVM
 * User creates a "target" directory where files will be accessible even after container exits. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
 <pre>
 $ mkdir target
 </pre>
-* User can look up UCVM Docker images available on the dockerhub and select the image that match their target cvm
+* User can look up UCVM Docker images available on the Dockerhub and select the image that match their target cvm
 <pre>
 $ docker search sceccode/ucvm
 </pre>
@@ -29,7 +20,7 @@ $ docker search sceccode/ucvm
 ### Example UCVM Docker Image Use Case
 
 The UCVM Docker image contains a small test program that the user can run to confirm the image is working properly on their laptop.
-* User goes to Dockerhub and log into dockerhub. This enables them to access docker images on dockerhub
+* User goes to Dockerhub and log into Dockerhub. This enables them to access docker images on Dockerhub
 [Dockerhub Home Page](https://hub.docker.com/)
 * User starts Docker client on their laptop. On a Mac, a Docker Client is started by double clicking on the Docker Icon (which is a whale) in the applications directory.
 * User moves to ucvm_docker directory on their Laptop, and creates a subdirectory. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
