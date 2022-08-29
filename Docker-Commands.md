@@ -15,7 +15,7 @@ Docker is an open-source platform to build, distribute, and run applications, wh
 $ docker --help
 $ docker container
 </pre>
-## Inspect ENV set in image
+## Inspect an image
 <pre>
 # first, get the images on your system and their ids
 $ docker images
@@ -27,11 +27,14 @@ $ docker inspect <image-id>
 <pre>
 # This lists images and containers
 $ docker ps -a
-# This command list Docker images from Dockerhub under sceccode name space 
-$ docker search sceccode/ucvm
 # This command builds a Docker image with a tag and runs it
 $ docker build --rm -t ucvm:06291139 .
 $ docker run -it ucvm:06291139
+
+# This command lists Docker images from Dockerhub under sceccode name space 
+$ docker search sceccode/ucvm
+# This command pulls a Docker image from Dockerhub to local host
+$ docker pull <image-id>
 </pre>
 
 ## Kill all running container and Delete ALL images
