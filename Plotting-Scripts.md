@@ -65,6 +65,6 @@ Using parameters:
 
 and a X window with the plot will show up on your screen.
 
-[<img src="https://raw.githubusercontent.com/wiki/SCECcode/ucvm_docker.wiki/images/plots/make_plots/cross-cvms5_X11.png" width="300" height="300" />](https://raw.githubusercontent.com/wiki/SCECcode/ucvm_docker.wiki/images/make_plots/cross-cvms5_X11.png)
+[<img src="https://raw.githubusercontent.com/wiki/SCECcode/ucvm_docker/images/plots/make_plots/cross-cvms5_X11.png" width="300" height="300" />](https://raw.githubusercontent.com/wiki/SCECcode/ucvm_docker/images/make_plots/cross-cvms5_X11.png)
 
 Lastly, you may want to cleanup the xhost connections 
