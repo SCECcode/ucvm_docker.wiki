@@ -48,7 +48,16 @@ c89f4eaf5bff: Pull complete
 9cbb7f4ec273: Pull complete 
 Digest: sha256:66478363917921e3811d926d2be99db1c8eda34cddc51084e683ce6c8cec506d
 Status: Downloaded newer image for sceccode/ucvm_227_cvms5:0710
+(Python2) [maechlin@26c9bd8f3aa7 target]$ 
 </pre>
+
+* When the image download is complete, the terminal window will show a Linux bash shell command line prompt (/app/target in the running container) where users can run UCVM.
+
+<pre>
+(Python2) [maechlin@0ab6b1fb9ae6 target]$ 
+</pre>
+The Python2 indicator is shown because the UCVM plotting routines use Python2 packages. The main UCVM executable is a C language executable, and does not require Python.
+
 NOTE: Because there is a Docker bug for Apple M1 chipset, you may see the warning below. 
 <pre>
 WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
@@ -61,11 +70,6 @@ exit
 $ docker run --platform linux/amd64 --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
 </pre>
 
-* When the image download is complete, the terminal window will show a Linux bash shell command line prompt (/app/target in the running container) where users can run UCVM.
-<pre>
-(Python2) [maechlin@0ab6b1fb9ae6 target]$ 
-</pre>
-The Python2 indicator is shown because the UCVM plotting routines use Python2 packages. The main UCVM executable is a C language executable, and does not require Python.
 
 The UCVM docker image uses the "target" directory (created above) to transfer files from inside the Docker container to the users laptop. Files that are created, or written, in the "target" directory will be preserved on the users laptop after the Docker image exits. Images can be written to other directories in the Docker container, but they will not be preserved after the user stop running the Docker image.
 
