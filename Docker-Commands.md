@@ -1,9 +1,9 @@
 ## Docker Client Software
 Docker is an open-source platform to build, distribute, and run applications, whether on laptops, data center virtual machines, or the cloud with OS-level virtualization. 
 - The official <a href="http://docs.docker.com">Docker documentation</a> 
-- The Docker guide <a href="https://docs.docker.com/engine/reference/commandline/images/">quickstart guide</a> 
+- The Docker <a href="https://docs.docker.com/engine/reference/commandline/images/">quickstart guide</a> 
 
-## Getting Docker
+## Getting Docker in a nutshell
 - Download and install the Docker client from [Dockerhub Home Page](https://docker.com).
 - Creates a Docker user account on [Dockerhub](https://hub.docker.com/).
 - Log into [Dockerhub](https://hub.docker.com/). This enables access to Docker images on Dockerhub.
