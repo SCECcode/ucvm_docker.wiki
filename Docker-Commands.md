@@ -5,7 +5,7 @@ Docker is an open-source platform to build, distribute, and run applications, wh
 
 ## Getting Docker in a nutshell
 - Download and install the Docker client from [Dockerhub Home Page](https://docker.com).
-- Creates a Docker user account on [Dockerhub](https://hub.docker.com/).
+- Create a Docker user account on [Dockerhub](https://hub.docker.com/).
 - Log into [Dockerhub](https://hub.docker.com/). This enables access to Docker images on Dockerhub.
 - Start the Docker client on a laptop. On a Mac, a Docker client is started by double clicking on the Docker icon (which is a whale) in the applications directory.
 
@@ -47,7 +47,7 @@ $ docker rm -f $(docker ps -a -q)
 $ docker rmi $(docker images -q)
 </pre>
 
-## Delete all 'untagged/dangling' (<none>) images
+## Delete all 'untagged/dangling' images
 <pre>
 $ docker rmi $(docker images -q -f dangling=true)
 $ docker rmi $(docker images -f dangling=true -q )
