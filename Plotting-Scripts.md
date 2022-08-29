@@ -4,7 +4,7 @@ A list of UCVM plotting scripts are give on the main UCVM plotting wiki at: [UCV
 
 An example of creating a UCVM plot in a UCVM Docker image is below:
 
-## Starting Conditions
+## Create a simple cross section plot
 In this example, we assume the user is running a UCVM docker image on their system. We will assume they are running a UCVM Docker image that includes velocity model "cvms5".
 
 The user started the image, and they have a terminal window open showing the UCVM Docker image command line, like this:
