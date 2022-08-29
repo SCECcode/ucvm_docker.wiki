@@ -1,6 +1,6 @@
 ## Installation
 
-## Overview of Running an UCVM Docker Image
+## Running an UCVM Docker Image
 
 * User open a terminal window on their local computer and go to a directory where you will run UCVM
 * User creates a "target" directory where files will be accessible even after container exits. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
@@ -11,29 +11,11 @@ $ mkdir target
 <pre>
 $ docker search sceccode/ucvm
 </pre>
-* Download the UCVM Docker image from the Dockerhub and start the container using the docker run command below. Docker will then look on your local system for the specific image "sceccode/ucvm_227_cvms5:0710" and it will look on Dockerhub and retrieve it from there when the image is not found locally. The image is about 6GB so download time might be minutes or longer depending on network bandwidth. 
-<pre>
-- docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
-</pre>
-* The images starts and users sees a Linux bash shell command line prompt in directory: /app/target
-
-### Example UCVM Docker Image Use Case
-
-The UCVM Docker image contains a small test program that the user can run to confirm the image is working properly on their laptop.
-* User goes to Dockerhub and log into Dockerhub. This enables them to access docker images on Dockerhub
-[Dockerhub Home Page](https://hub.docker.com/)
-* User starts Docker client on their laptop. On a Mac, a Docker Client is started by double clicking on the Docker Icon (which is a whale) in the applications directory.
-* User moves to ucvm_docker directory on their Laptop, and creates a subdirectory. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
-<pre>
-cd /Users/maechlin/ucvm_docker
-mkdir /Users/maechlin/ucvm_docker
-ls /Users/maechlin/ucvm_docker/target
-</pre>
-* Start UCVM Docker Image using docker "run" command. The docker run command below define how the "target" directory is shared (mounted) by the container and the users computer, and it specifies the UCVM Docker image to run as "sceccode/ucvm_227_cvms5:0710".
+* Download the UCVM Docker image from the Dockerhub and start the container using the docker run command below. 
 <pre>
 $ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
 </pre>
-This will download the docker image from Dockerhub. The UCVM docker images are 15 to 30 Gb in size. This means that the first time the user tries to run the Docker image, the image must be downloaded from Dockerhub to their computer. Depending on their network speed, this download process can take 10minutes to 1 hour. However, after the image is downloaded the first time, it will be cached on the users computer, and it will start-up immediately without being downloaded again.
+This will download the Docker image from Dockerhub if the image is not found locally. The UCVM docker images are 15 to 30 Gb in size. The first time the user tries to run the Docker image, the image will be downloaded from Dockerhub to their computer. Depending on their network speed, this download process can take 10minutes to 1 hour. However, after the image is downloaded the first time, it will be cached on the users computer, and it will start-up immediately without being downloaded again.
 <pre>
 Unable to find image 'sceccode/ucvm_227_cvms5:0710' locally
 0710: Pulling from sceccode/ucvm_227_cvms5
@@ -67,13 +49,13 @@ c89f4eaf5bff: Pull complete
 Digest: sha256:66478363917921e3811d926d2be99db1c8eda34cddc51084e683ce6c8cec506d
 Status: Downloaded newer image for sceccode/ucvm_227_cvms5:0710
 </pre>
-* When the image download is complete, the terminal window where the user invoked the "docker run...." command will present a Linux command line, like this:
+* When the image download is complete, the terminal window will show a Linux bash shell command line prompt (/app/target in the running container) where users can run UCVM.
 <pre>
 (Python2) [maechlin@0ab6b1fb9ae6 target]$ 
 </pre>
-This indicates that the UCVM docker image is running. The Python2 indicator is shown because the UCVM plotting routines use Python2 packages. The main UCVM executable is a C language executable, and does not require Python.
+The Python2 indicator is shown because the UCVM plotting routines use Python2 packages. The main UCVM executable is a C language executable, and does not require Python.
 
-The UCVM docker image uses the "target" directory (created above) to transfer files from inside the Docker container to the Users laptop. Files that are created, or written, in the "target" directory will be preserved on the users laptop after the Docker image exits. Images can be written to other directories in the Docker container, but they will not be preserved after the user stop running the Docker image.
+The UCVM docker image uses the "target" directory (created above) to transfer files from inside the Docker container to the users laptop. Files that are created, or written, in the "target" directory will be preserved on the users laptop after the Docker image exits. Images can be written to other directories in the Docker container, but they will not be preserved after the user stop running the Docker image.
 
 The following steps, move the test programs from their place in the Docker image, into the "target" directory, run the following commands.
 * Confirm that the user is running the Docker image, and their working directory is "/app/target". Run the Print Working Directory (pwd) command on the commnand line, like this:
