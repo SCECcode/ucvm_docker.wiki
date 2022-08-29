@@ -2,12 +2,12 @@
 
 ## Running an UCVM Docker Image
 
-* User open a terminal window on their local computer and go to a directory where you will run UCVM
-* User creates a "target" directory where files will be accessible even after container exits. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
+* Open a terminal window on your local computer and go to a directory where you will run UCVM.
+* Creates "target" directory where files will be accessible even after container exits. This "target" subdirectory will be used for exchanging files between the UCVM Container and your local computer.
 <pre>
 $ mkdir target
 </pre>
-* User can look up UCVM Docker images available on the Dockerhub and select the image that match their target cvm
+* Search for accessible UCVM Docker images on the Dockerhub and select the image that includes the velocity model you are interested in.
 <pre>
 $ docker search sceccode/ucvm
 </pre>
@@ -15,7 +15,7 @@ $ docker search sceccode/ucvm
 <pre>
 $ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
 </pre>
-This will download the Docker image from Dockerhub if the image is not found locally. The UCVM docker images are 15 to 30 Gb in size. The first time the user tries to run the Docker image, the image will be downloaded from Dockerhub to their computer. Depending on their network speed, this download process can take 10minutes to 1 hour. However, after the image is downloaded the first time, it will be cached on the users computer, and it will start-up immediately without being downloaded again.
+This will download the Docker image from Dockerhub if the image is not found locally. The UCVM docker images are 15 to 30 Gb in size. The first time the user tries to run the Docker image, the image will be downloaded from Dockerhub to their computer. Depending on their network speed, this download process can take 10 minutes to 1 hour. However, after the image is downloaded the first time, it will be cached on the users computer, and it will start-up immediately without being downloaded again.
 <pre>
 Unable to find image 'sceccode/ucvm_227_cvms5:0710' locally
 0710: Pulling from sceccode/ucvm_227_cvms5
@@ -49,6 +49,18 @@ c89f4eaf5bff: Pull complete
 Digest: sha256:66478363917921e3811d926d2be99db1c8eda34cddc51084e683ce6c8cec506d
 Status: Downloaded newer image for sceccode/ucvm_227_cvms5:0710
 </pre>
+NOTE: Because there is a Docker bug for Apple M1 chipset, you may see the warning below. 
+<pre>
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+(Python2) [maechlin@26c9bd8f3aa7 target]$
+</pre>
+This does not affect the running of UCVM, but if you like, you may rerun 'docker run' command with platform hint.
+<pre>
+(Python2) [maechlin@26c9bd8f3aa7 target]$ exit
+exit
+$ docker run --platform linux/amd64 --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
+</pre>
+
 * When the image download is complete, the terminal window will show a Linux bash shell command line prompt (/app/target in the running container) where users can run UCVM.
 <pre>
 (Python2) [maechlin@0ab6b1fb9ae6 target]$ 
