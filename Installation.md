@@ -1,5 +1,3 @@
-## Installation
-
 ## Running an UCVM Docker Image
 
 * Open a terminal window on your local computer and go to a directory where you will run UCVM.
