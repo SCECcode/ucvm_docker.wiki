@@ -1,17 +1,15 @@
-## Installation
-
 ## Running an UCVM Docker Image
 
-* User open a terminal window on their local computer and go to a directory where you will run UCVM
-* User creates a "target" directory where files will be accessible even after container exits. This "target" subdirectory will be used for exchanging files between the UCVM Container and the Users computer system.
+* Open a terminal window on your local computer and go to a directory where you plan to run UCVM.
+* Create a "target" directory where files will be accessible even after the container exits. This "target" subdirectory will be used for exchanging files between the UCVM container and the your local system.
 <pre>
 $ mkdir target
 </pre>
-* User can look up UCVM Docker images available on the Dockerhub and select the image that match their target cvm
+* Obtain a listing of all UCVM Docker images available on the Dockerhub and select the image that contains your target cvm
 <pre>
 $ docker search sceccode/ucvm
 </pre>
-* Download the UCVM Docker image from the Dockerhub and start the container using the docker run command below. 
+* Download the UCVM Docker image from the Dockerhub and start a Docker container using the docker run command below. 
 <pre>
 $ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
 </pre>
@@ -51,21 +49,82 @@ Status: Downloaded newer image for sceccode/ucvm_227_cvms5:0710
 </pre>
 * When the image download is complete, the terminal window will show a Linux bash shell command line prompt (/app/target in the running container) where users can run UCVM.
 <pre>
-(Python2) [maechlin@0ab6b1fb9ae6 target]$ 
+(Python2) [maechlin@b3193932d900 target]$
 </pre>
 The Python2 indicator is shown because the UCVM plotting routines use Python2 packages. The main UCVM executable is a C language executable, and does not require Python.
 
 The UCVM docker image uses the "target" directory (created above) to transfer files from inside the Docker container to the users laptop. Files that are created, or written, in the "target" directory will be preserved on the users laptop after the Docker image exits. Images can be written to other directories in the Docker container, but they will not be preserved after the user stop running the Docker image.
-
-The following steps, move the test programs from their place in the Docker image, into the "target" directory, run the following commands.
-* Confirm that the user is running the Docker image, and their working directory is "/app/target". Run the Print Working Directory (pwd) command on the commnand line, like this:
 <pre>
-(Python2) [maechlin@1a1dea59d47e target]$ pwd
+(Python2) [maechlin@b3193932d900 target]$ pwd
 /app/target
 </pre>
-* At the command line prompt at: /app/target, the user can run a ucvm_query test query
+
+## Check UCVM installation 
+
+Verify which velocity models are installed in the running Docker container.
+<pre>
+$ ucvm_query -H
+</pre>
+returns
+<pre>
+Usage: ucvm_query [-m models<:ifunc>] [-p user_map] [-c coordtype] [-f config] [-z zmin,zmax] [-b] < file.in
+
+Flags:
+	-h This help message.
+	-H Detail help message.
+	-m Comma delimited list of crustal/GTL models to query in order
+	   of preference. GTL models may optionally be suffixed with ':ifunc'
+	   to specify interpolation function.
+	-c Z coordinate mode: geo-depth (gd, default), geo-elev (ge).
+	-f Configuration file. Default is ./ucvm.conf.
+	-p User-defined map to use for elevation and vs30 data.
+	-v Display model version information only.
+	-z Optional depth range for gtl/crust interpolation.
+
+	-b Optional output in json format
+
+	-l Optional input lon,lat,Z(depth/elevation)
+
+Input format is:
+	lon lat Z
+
+Output format is:
+	lon lat Z surf vs30 crustal cr_vp cr_vs cr_rho gtl gtl_vp gtl_vs gtl_rho cmb_algo cmb_vp cmb_vs cmb_rho
+
+Notes:
+	- If running interactively, type Cntl-D to end input coord list.
+
+Version: 22.7.0
+
+Installed Resources:
+          1d : crustal model
+       bbp1d : crustal model
+    cmuetree : crustal model
+       1dgtl : gtl
+      elygtl : gtl
+       cvms5 : crustal model
+         ely : ifunc
+        ucvm : map
+        yong : map
+ model_etree : model i/f
+ model_patch : model i/f
+   map_etree : map i/f
+
+</pre>
+UCVM is installed at,
+<pre>
+(Python2) [maechlin@b3193932d900 target]$ echo $UCVM_INSTALL_PATH
+/app/ucvm
+</pre>
+
+## Test UCVM installation
+
+Run an ucvm_query with a sample input file, "test_latlons.txt", from Docker image, reference ucvm_configuraiton file at "/app/ucvm/conf/ucvm.conf", and the target model is "cvms5".
 <pre>
 (Python2) [maechlin@1a1dea59d47e target]$ ucvm_query -f /app/ucvm/conf/ucvm.conf -m cvms5 < /app/test_latlons.txt
+</pre>
+returns
+<pre>
 Using Geo Depth coordinates as default mode.
  -118.0000    34.0000      0.000    284.191    580.043      cvms5   1857.303    910.278   2061.182       none      0.000      0.000      0.000      crust   1857.303    910.278   2061.182
  -118.0000    34.0000     50.000    284.191    580.043      cvms5   1924.967    949.979   2080.163       none      0.000      0.000      0.000      crust   1924.967    949.979   2080.163
@@ -73,34 +132,19 @@ Using Geo Depth coordinates as default mode.
  -118.0000    34.0000    500.000    284.191    580.043      cvms5   2533.943   1307.287   2212.444       none      0.000      0.000      0.000      crust   2533.943   1307.287   2212.444
  -118.0000    34.0000   1000.000    284.191    580.043      cvms5   3097.641   1779.642   2312.024       none      0.000      0.000      0.000      crust   3097.641   1779.642   2312.024
 </pre>
-This (1) inputs an example input file "test_latlons.txt" to ucvm_query, (2) references a ucvm configuration file in the image located at "/app/ucvm/conf/ucvm.conf", and (3) specifies that the model to be queried is "cvms5".
 
 UCVM_query runs and prints the results to the screen. To save the results, users can redirect the outputs to a file this way:
 <pre>
-(Python2) [maechlin@1a1dea59d47e target]$ ucvm_query -f /app/ucvm/conf/ucvm.conf -m cvms5 < /app/test_latlons.txt > /app/target/cvms5_test_latlons.tx
+(Python2) [maechlin@1a1dea59d47e target]$ ucvm_query -f /app/ucvm/conf/ucvm.conf -m cvms5 < /app/test_latlons.txt > /app/target/cvms5_test_latlons.txt
 </pre>
-This will output a file to the "target" directory. This file will be accessible on the Users computer even after the Docker image exits.
+This will output a file to the "target" directory. This file will be accessible on the local computer even after the Docker image exits.
 
-Information on how to interrept the UCVM_query results are provided on the main [UCVM Documentation](https://github.com/SCECcode/ucvm/wiki)
+Information on how to interpret the UCVM_query results are provided on the main [UCVM Documentation](https://github.com/SCECcode/ucvm/wiki)
 
 ## Additional Users notes:   
 * Users can create your own test_latlons.txt in your "target" directory, and this file will preserved after the Docker image exits.
 * Files saved to "target" will be saved after container exits. So put any input or outputs in the "target" directory.
 * If you edit the /app/ucvm/conf/ucvm.conf file, since that file is in the container file system, file edits will be lost when the container exits.
-
-## Simple tests
-Instructions for a simple test of the container.
-Using the terminal window in which the docker container is running, simple test this way:
-<pre>
-bash-4.2# pwd
-/app/target
-cp /app/basic_query.txt .
-cp /app/test_latlons.txt
-cat basic_query.txt
-ucvm_query -f /app/ucvm/conf/ucvm.conf -m ivlsu < test_latlons.txt > test_results.log
-</pre>
-
-Users need to change the -m [ivlsu,cvclsu,cvms,cvms5,...etc] to the model abbreviation they want to query.
 
 ## More Information
 https://github.com/sceccode/ucvm_docker
