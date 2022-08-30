@@ -20,5 +20,4 @@ Results for this query are:
 </pre>
 
 ## Other Examples
-For other example of how to run UCVM, please see the main UCVM wiki documentation at:
-*[UCVM Wiki Documentation](https://github.com/SCECcode/ucvm.wiki)
+For other example of how to run UCVM, please see the [UCVM Wiki Documentation](https://github.com/SCECcode/ucvm.wiki).
