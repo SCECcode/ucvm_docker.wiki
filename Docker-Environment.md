@@ -20,7 +20,7 @@ $ docker container
 # first, get the images on your system and their ids
 $ docker images
 # use one of those ids to take a closer look
-$ docker inspect <image-id>
+$ docker inspect image-id
 </pre>
 
 ## Basic Docker Commands
@@ -34,7 +34,7 @@ $ docker run -it ucvm:06291139
 # This command lists Docker images from Dockerhub under sceccode name space 
 $ docker search sceccode/ucvm
 # This command pulls a Docker image from Dockerhub to local host
-$ docker pull <image-id>
+$ docker pull image-id
 </pre>
 
 ## Kill all running container and Delete ALL images
