@@ -7,7 +7,7 @@ An example of creating a UCVM plot in a UCVM Docker image is below:
 ## Create a simple Vertical Cross Section Plot
 In this example, we assume the user is running a UCVM docker container on their system and have a terminal window open showing the UCVM Docker image command line. We will assume they are running a UCVM Docker image that includes velocity model "cvms5".
 
-[<img src="https://raw.githubusercontent.com/wiki/SCECcode/ucvm_plotting/images/plots/make_plots/cross-cvms5.png" width="300" height="300" />](https://raw.githubusercontent.com/wiki/SCECcode/ucvm_plotting/images/plots/make_plots/cross-cvms5.png)
+[<img src="https://raw.githubusercontent.com/wiki/SCECcode/ucvm_docker/images/cross-cvms5.png" width="300" height="300" />](https://raw.githubusercontent.com/wiki/SCECcode/ucvm_docker/images/cross-cvms5.png)
 
 Following command specifies the dimensions of the plot, the material properties to be plotted, "vs", and the output file name to be used "cross-cvms5.png". The plotting script will run, and write the output file to the "target" directory.
 
