@@ -19,3 +19,6 @@ Results for this query are:
  -118.4400    34.3200   4310.000   4310.000   4310.000
 </pre>
 
+## Other Examples
+For other example of how to run UCVM, please see the main UCVM wiki documentation at:
+*[UCVM Wiki Documentation](https://github.com/SCECcode/ucvm.wiki)
