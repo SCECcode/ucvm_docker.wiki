@@ -5,7 +5,7 @@
 <pre>
 $ mkdir target
 </pre>
-* Obtain a listing of all UCVM Docker images available on the Dockerhub and select the image that contains your target cvm
+* Search for accessible UCVM Docker images on the Dockerhub and select the image that includes the velocity model you are interested in.
 <pre>
 $ docker search sceccode/ucvm
 </pre>
@@ -13,7 +13,7 @@ $ docker search sceccode/ucvm
 <pre>
 $ docker run --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
 </pre>
-This will download the Docker image from Dockerhub if the image is not found locally. The UCVM docker images are 15 to 30 Gb in size. The first time the user tries to run the Docker image, the image will be downloaded from Dockerhub to their computer. Depending on their network speed, this download process can take 10minutes to 1 hour. However, after the image is downloaded the first time, it will be cached on the users computer, and it will start-up immediately without being downloaded again.
+This will download the Docker image from Dockerhub if the image is not found locally. The UCVM docker images are 15 to 30 Gb in size. The first time the user tries to run the Docker image, the image will be downloaded from Dockerhub to their computer. Depending on their network speed, this download process can take 10 minutes to 1 hour. However, after the image is downloaded the first time, it will be cached on the users computer, and it will start-up immediately without being downloaded again.
 <pre>
 Unable to find image 'sceccode/ucvm_227_cvms5:0710' locally
 0710: Pulling from sceccode/ucvm_227_cvms5
@@ -46,12 +46,28 @@ c89f4eaf5bff: Pull complete
 9cbb7f4ec273: Pull complete 
 Digest: sha256:66478363917921e3811d926d2be99db1c8eda34cddc51084e683ce6c8cec506d
 Status: Downloaded newer image for sceccode/ucvm_227_cvms5:0710
+(Python2) [maechlin@26c9bd8f3aa7 target]$ 
 </pre>
+
 * When the image download is complete, the terminal window will show a Linux bash shell command line prompt (/app/target in the running container) where users can run UCVM.
+
 <pre>
 (Python2) [maechlin@b3193932d900 target]$
 </pre>
 The Python2 indicator is shown because the UCVM plotting routines use Python2 packages. The main UCVM executable is a C language executable, and does not require Python.
+
+NOTE: Because there is a Docker bug for Apple M1 chipset, you may see the warning below. 
+<pre>
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+(Python2) [maechlin@26c9bd8f3aa7 target]$
+</pre>
+This does not affect the running of UCVM, but if you like, you may rerun 'docker run' command with platform hint.
+<pre>
+(Python2) [maechlin@26c9bd8f3aa7 target]$ exit
+exit
+$ docker run --platform linux/amd64 --rm -it --mount type=bind,source="$(pwd)"/target,destination=/app/target  sceccode/ucvm_227_cvms5:0710
+</pre>
+
 
 The UCVM docker image uses the "target" directory (created above) to transfer files from inside the Docker container to the users laptop. Files that are created, or written, in the "target" directory will be preserved on the users laptop after the Docker image exits. Images can be written to other directories in the Docker container, but they will not be preserved after the user stop running the Docker image.
 <pre>

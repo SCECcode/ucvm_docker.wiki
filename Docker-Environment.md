@@ -25,7 +25,7 @@ $ docker inspect <image-id>
 
 ## Basic Docker Commands
 <pre>
-# This lists images and containers
+# This lists images and containers in the local host
 $ docker ps -a
 # This command builds a Docker image with a tag and runs it
 $ docker build --rm -t ucvm:06291139 .
