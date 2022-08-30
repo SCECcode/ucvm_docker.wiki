@@ -69,7 +69,7 @@ $ docker run --platform linux/amd64 --rm -it --mount type=bind,source="$(pwd)"/t
 </pre>
 
 
-The UCVM docker image uses the "target" directory (created above) to transfer files from inside the Docker container to the users laptop. Files that are created, or written, in the "target" directory will be preserved on the users laptop after the Docker image exits. Images can be written to other directories in the Docker container, but they will not be preserved after the user stop running the Docker image.
+The UCVM docker image uses the "target" directory (created above) to transfer files from inside the Docker container to the users laptop. Files that are created, or written, in the "target" directory will be preserved on the users laptop after the container exits. Files can write into other directories in the Docker container, but they will not be preserved after the user stop running the Docker container.
 <pre>
 (Python2) [maechlin@b3193932d900 target]$ pwd
 /app/target
